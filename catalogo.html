@@ -2068,7 +2068,19 @@
 
   // ── Catálogo ─────────────────────────────────────────────
 
-  async function supabaseGet(path) {
+  // cached: true → tenta primeiro o intermediário /api/ do próprio site, que
+  // guarda a resposta por 1 minuto (menos consultas ao Supabase). Se ele
+  // falhar por qualquer motivo, cai na consulta direta de sempre.
+  // Conferência de preço ao fechar o pedido NÃO usa cache.
+  async function supabaseGet(path, { cached = false } = {}) {
+    if (cached && /^https?:$/.test(window.location.protocol)) {
+      try {
+        const viaApi = await fetch(`/api/${path}`);
+        if (viaApi.ok && (viaApi.headers.get('Content-Type') || '').includes('json')) {
+          return await viaApi.json();
+        }
+      } catch (_) {}
+    }
     const res = await fetch(`${SUPABASE_URL}/rest/v1/${path}`, { headers });
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     return res.json();
@@ -2969,7 +2981,8 @@
     if (!userId) {
       try {
         const found = await supabaseGet(
-          `catalog_settings?slug=eq.${encodeURIComponent(slug)}&catalog_public=eq.true&select=user_id&limit=1`
+          `catalog_settings?slug=eq.${encodeURIComponent(slug)}&catalog_public=eq.true&select=user_id&limit=1`,
+          { cached: true }
         );
         userId = found.length ? found[0].user_id : null;
       } catch (e) {
@@ -2986,7 +2999,8 @@
 
     try {
       const settings = await supabaseGet(
-        `catalog_settings?user_id=eq.${userId}&catalog_public=eq.true&select=store_name,whatsapp_number,cover_image_url,description,business_hours&limit=1`
+        `catalog_settings?user_id=eq.${userId}&catalog_public=eq.true&select=store_name,whatsapp_number,cover_image_url,description,business_hours&limit=1`,
+        { cached: true }
       );
 
       if (!settings.length) {
@@ -3037,9 +3051,9 @@
         const matchCols = 'name,price,category,code,image_url,images,unit,stock_quantity';
         let match;
         try {
-          match = await supabaseGet(matchQuery(matchCols + ',description'));
+          match = await supabaseGet(matchQuery(matchCols + ',description'), { cached: true });
         } catch (_) {
-          match = await supabaseGet(matchQuery(matchCols));
+          match = await supabaseGet(matchQuery(matchCols), { cached: true });
         }
         match = withFileUrls(match);
         allProducts = match;
@@ -3062,9 +3076,9 @@
         const baseCols = 'name,price,category,code,image_url,images,color_images,unit,stock_quantity,variants,variant_stock';
         let products;
         try {
-          products = await supabaseGet(productsQuery(baseCols + ',description'));
+          products = await supabaseGet(productsQuery(baseCols + ',description'), { cached: true });
         } catch (_) {
-          products = await supabaseGet(productsQuery(baseCols));
+          products = await supabaseGet(productsQuery(baseCols), { cached: true });
         }
         products = withFileUrls(products);
         allProducts = products;

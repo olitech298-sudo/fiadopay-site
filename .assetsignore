@@ -1,0 +1,8 @@
+# Arquivos que NÃO devem ser publicados como parte do site
+.git
+.gitignore
+worker
+wrangler.jsonc
+.assetsignore
+node_modules
+.wrangler

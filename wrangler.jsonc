@@ -1,0 +1,21 @@
+// Publicação do site (catálogo) na Cloudflare. Workers Builds roda
+// "npx wrangler deploy" a cada push no main.
+// - assets: os arquivos do site, servidos direto (sem rodar o Worker).
+// - main: só para /api/* (leituras do catálogo com cache), ver worker/index.js.
+// - a chave abaixo é a chave PÚBLICA (anon) do Supabase, a mesma do catalogo.html.
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "fiadopay-site",
+  "main": "worker/index.js",
+  "compatibility_date": "2026-12-03",
+  "workers_dev": true,
+  "preview_urls": true,
+  "assets": {
+    "directory": "./",
+    "binding": "ASSETS"
+  },
+  "vars": {
+    "SUPABASE_URL": "https://apwftgnegplozqsnaybw.supabase.co",
+    "SUPABASE_ANON_KEY": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImFwd2Z0Z25lZ3Bsb3pxc25heWJ3Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3Njk3MjE4MjgsImV4cCI6MjA4NTI5NzgyOH0.VneAxjJ0OmKh0tPbHhjE3bITKgUlYiS6JsugsazP1AI"
+  }
+}
