@@ -2059,7 +2059,7 @@
       document.getElementById('encomendaSuccessStep').style.display = '';
     } catch (e) {
       console.error(e);
-      errEl.textContent = 'Erro ao enviar. Verifique sua conexão e tente novamente.';
+      errEl.textContent = e.userMessage || 'Erro ao enviar. Verifique sua conexão e tente novamente.';
       errEl.style.display = 'block';
       btn.disabled = false;
       btn.textContent = 'Solicitar Encomenda';
@@ -2082,7 +2082,14 @@
     });
     if (!res.ok) {
       const err = await res.text();
-      throw new Error(`HTTP ${res.status}: ${err}`);
+      const error = new Error(`HTTP ${res.status}: ${err}`);
+      // P0001 = recusa da trava de pedidos no banco (limite de pedidos,
+      // tamanho de campo); a mensagem já vem pronta para o cliente.
+      try {
+        const body = JSON.parse(err);
+        if (body && body.code === 'P0001' && typeof body.message === 'string') error.userMessage = body.message;
+      } catch (_) {}
+      throw error;
     }
   }
 
@@ -2277,7 +2284,7 @@
 
     } catch (e) {
       console.error('submitOrder error:', e);
-      errEl.textContent = 'Erro ao enviar o pedido. Verifique sua conexão e tente novamente.';
+      errEl.textContent = e.userMessage || 'Erro ao enviar o pedido. Verifique sua conexão e tente novamente.';
       errEl.style.display = 'block';
       btn.disabled = false;
       btn.innerHTML = 'Confirmar Pedido';
@@ -3125,15 +3132,15 @@
 
     <div class="checkout-field">
       <label for="encomendaName">Nome completo *</label>
-      <input type="text" id="encomendaName" placeholder="Seu nome" autocomplete="name" />
+      <input type="text" id="encomendaName" maxlength="100" placeholder="Seu nome" autocomplete="name" />
     </div>
     <div class="checkout-field">
       <label for="encomendaPhone">Telefone / WhatsApp *</label>
-      <input type="tel" id="encomendaPhone" placeholder="(11) 99999-9999" autocomplete="tel" oninput="maskPhone(this)" />
+      <input type="tel" id="encomendaPhone" maxlength="30" placeholder="(11) 99999-9999" autocomplete="tel" oninput="maskPhone(this)" />
     </div>
     <div class="checkout-field">
       <label for="encomendaNotes">Observações (opcional)</label>
-      <textarea id="encomendaNotes" placeholder="Ex: quantidade, cor, tamanho..."></textarea>
+      <textarea id="encomendaNotes" maxlength="1000" placeholder="Ex: quantidade, cor, tamanho..."></textarea>
     </div>
 
     <button class="btn-confirm" id="encomendaSubmitBtn" onclick="submitEncomenda()" style="background:#7C3AED">
@@ -3173,11 +3180,11 @@
 
       <div class="checkout-field">
         <label for="checkoutName">Nome completo *</label>
-        <input type="text" id="checkoutName" placeholder="Seu nome" autocomplete="name" />
+        <input type="text" id="checkoutName" maxlength="100" placeholder="Seu nome" autocomplete="name" />
       </div>
       <div class="checkout-field">
         <label for="checkoutPhone">Telefone / WhatsApp *</label>
-        <input type="tel" id="checkoutPhone" placeholder="(11) 99999-9999" autocomplete="tel" oninput="maskPhone(this)" />
+        <input type="tel" id="checkoutPhone" maxlength="30" placeholder="(11) 99999-9999" autocomplete="tel" oninput="maskPhone(this)" />
       </div>
       <div class="checkout-field">
         <label>Endereço de entrega (opcional)</label>
@@ -3192,21 +3199,21 @@
         <div class="checkout-field addr-row">
           <div class="addr-logradouro">
             <label for="checkoutLogradouro">Rua / Avenida</label>
-            <input type="text" id="checkoutLogradouro" placeholder="Logradouro" autocomplete="address-line1" />
+            <input type="text" id="checkoutLogradouro" maxlength="150" placeholder="Logradouro" autocomplete="address-line1" />
           </div>
           <div class="addr-numero">
             <label for="checkoutNumero">Número</label>
-            <input type="text" id="checkoutNumero" placeholder="Nº" onblur="updateMapPreview()" />
+            <input type="text" id="checkoutNumero" maxlength="20" placeholder="Nº" onblur="updateMapPreview()" />
           </div>
         </div>
         <div class="checkout-field">
           <label for="checkoutComplemento">Complemento (opcional)</label>
-          <input type="text" id="checkoutComplemento" placeholder="Apto, bloco, casa..." />
+          <input type="text" id="checkoutComplemento" maxlength="80" placeholder="Apto, bloco, casa..." />
         </div>
         <div class="checkout-field addr-row">
           <div class="addr-logradouro">
             <label for="checkoutBairro">Bairro</label>
-            <input type="text" id="checkoutBairro" placeholder="Bairro" />
+            <input type="text" id="checkoutBairro" maxlength="80" placeholder="Bairro" />
           </div>
           <div class="addr-numero" style="flex:0 0 130px">
             <label for="checkoutCidade">Cidade / UF</label>
@@ -3237,7 +3244,7 @@
       </div>
       <div class="checkout-field">
         <label for="checkoutNotes">Observações (opcional)</label>
-        <textarea id="checkoutNotes" placeholder="Ex: entregar na rua X, número Y..."></textarea>
+        <textarea id="checkoutNotes" maxlength="1000" placeholder="Ex: entregar na rua X, número Y..."></textarea>
       </div>
 
       <button class="btn-confirm" id="checkoutSubmitBtn" onclick="submitOrder()">
