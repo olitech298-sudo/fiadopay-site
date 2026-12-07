@@ -64,7 +64,13 @@ async function handleApi(request, env, ctx) {
   const cacheKey = new Request(`${url.origin}${url.pathname}${url.search}`, { method: 'GET' });
   const cache = caches.default;
   const hit = await cache.match(cacheKey);
-  if (hit) return hit;
+  if (hit) {
+    // A cópia guardada volta com o "Browser Cache TTL" da zona (4 h); para o
+    // navegador do visitante vale sempre o mesmo 1 minuto.
+    const fresh = new Response(hit.body, hit);
+    fresh.headers.set('Cache-Control', `public, max-age=${CACHE_SECONDS}`);
+    return fresh;
+  }
 
   const upstream = await fetch(`${env.SUPABASE_URL}/rest/v1/${table}${url.search}`, {
     headers: {
