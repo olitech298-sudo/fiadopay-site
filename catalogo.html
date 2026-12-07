@@ -2912,6 +2912,30 @@
 
   // Endereço com o nome da loja: catalogo.fiapay.com.br/<slug>. Mesmas regras
   // do banco (catalog_settings_slug_format): minúsculas, números e hífen.
+  // Fotos antigas foram gravadas no endereço de teste do R2 (r2.dev), que tem
+  // limite de acessos. O mesmo arquivo responde em arquivos.fiapay.com.br, com
+  // cache da Cloudflare. Fotos de produto têm nome único por envio e podem
+  // trocar de endereço; logo e capa regravam o mesmo nome, então só trocam se
+  // já vierem com ?v= (o cache mostraria a imagem anterior).
+  const OLD_FILES_BASE = 'https://pub-bf3676397c1a465eb66d9ad926f6d2dd.r2.dev/';
+  const FILES_BASE = 'https://arquivos.fiapay.com.br/';
+  function fileUrl(url) {
+    if (typeof url !== 'string' || !url.startsWith(OLD_FILES_BASE)) return url;
+    const path = url.slice(OLD_FILES_BASE.length);
+    if (/^(cover_|logos\/)/.test(path) && !/[?&]v=/.test(path)) return url;
+    return FILES_BASE + path;
+  }
+  function withFileUrls(value) {
+    if (typeof value === 'string') return fileUrl(value);
+    if (Array.isArray(value)) return value.map(withFileUrls);
+    if (value && typeof value === 'object') {
+      const out = {};
+      for (const k of Object.keys(value)) out[k] = withFileUrls(value[k]);
+      return out;
+    }
+    return value;
+  }
+
   const SLUG_RE = /^[a-z0-9]+(-[a-z0-9]+)*$/;
   function slugFromPath() {
     let path = window.location.pathname;
@@ -2969,7 +2993,7 @@
       document.title = `${storeName} | FiaPay`;
       document.getElementById('storeName').textContent = storeName;
 
-      const coverUrl = settings[0].cover_image_url || null;
+      const coverUrl = fileUrl(settings[0].cover_image_url || null);
       if (coverUrl) {
         const coverEl = document.getElementById('headerCover');
         coverEl.src = coverUrl;
@@ -3010,6 +3034,7 @@
         } catch (_) {
           match = await supabaseGet(matchQuery(matchCols));
         }
+        match = withFileUrls(match);
         allProducts = match;
 
         document.getElementById('productCount').textContent =
@@ -3034,6 +3059,7 @@
         } catch (_) {
           products = await supabaseGet(productsQuery(baseCols));
         }
+        products = withFileUrls(products);
         allProducts = products;
         document.getElementById('productCount').textContent =
           `${products.length} produto${products.length !== 1 ? 's' : ''}`;
