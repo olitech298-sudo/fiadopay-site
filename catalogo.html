@@ -2499,8 +2499,20 @@
     return [parts, suffix].filter(Boolean).join(' - ') || null;
   }
 
+  // Só os números do telefone, sem código do país. Quem digita "+55 84 9...",
+  // cola o número ou usa o preenchimento automático do celular manda 12–13
+  // dígitos; antes o campo cortava em 11 e o "55" tomava o lugar do DDD,
+  // perdendo o fim do número. Com 11 dígitos ou menos nada é tirado (55 é
+  // também um DDD válido, no RS). "0" de operadora (0 84 9...) também sai.
+  function phoneDigits(value) {
+    let d = String(value || '').replace(/\D/g, '');
+    if (d.length > 11 && d.startsWith('0')) d = d.replace(/^0+/, '');
+    if (d.length > 11 && d.startsWith('55')) d = d.slice(2);
+    return d.slice(0, 11);
+  }
+
   function maskPhone(input) {
-    let v = input.value.replace(/\D/g, '').slice(0, 11);
+    let v = phoneDigits(input.value);
     if (v.length <= 10) {
       v = v.replace(/^(\d{2})(\d{4})(\d{0,4}).*/, '($1) $2-$3');
     } else {
@@ -2510,7 +2522,7 @@
   }
 
   function rawPhone(value) {
-    return value.replace(/\D/g, '');
+    return phoneDigits(value);
   }
 
   function normalize(s) {
