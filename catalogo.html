@@ -1936,11 +1936,13 @@
     });
     lines += `\n*Total: ${formatPrice(cartTotal())}*`;
 
-    const baseSearch = window.location.search.replace(/&produto=[^&]*/,'').replace(/&pedido=[^&]*/,'');
     const cartEncoded = Array.from(cart.values())
       .map(item => `${encodeURIComponent(item.name)}:${item.qty}`)
       .join('|');
-    const catalogUrl = window.location.href.split('?')[0] + baseSearch + '&pedido=' + cartEncoded;
+    // Sempre com ?user= (vale também quando a loja abriu pelo endereço com
+    // nome, /nome-da-loja, que não tem "?" na URL).
+    const catalogUrl = window.location.origin + window.location.pathname +
+      '?user=' + storeUserId + '&pedido=' + cartEncoded;
     lines += `\n\n${catalogUrl}`;
     return `https://wa.me/${storeWhatsapp}?text=${encodeURIComponent(lines)}`;
   }
@@ -2908,12 +2910,23 @@
       </div>`;
   }
 
+  // Endereço com o nome da loja: catalogo.fiapay.com.br/<slug>. Mesmas regras
+  // do banco (catalog_settings_slug_format): minúsculas, números e hífen.
+  const SLUG_RE = /^[a-z0-9]+(-[a-z0-9]+)*$/;
+  function slugFromPath() {
+    let path = window.location.pathname;
+    try { path = decodeURIComponent(path); } catch (_) { return null; }
+    const slug = path.replace(/^\/+|\/+$/g, '').toLowerCase();
+    if (!slug || slug === 'catalogo' || slug.length < 3 || slug.length > 40) return null;
+    return SLUG_RE.test(slug) ? slug : null;
+  }
+
   async function load() {
     const params = new URLSearchParams(window.location.search);
-    const userId = params.get('user');
-    storeUserId = userId;
+    let userId = params.get('user');
+    const slug = userId ? null : slugFromPath();
 
-    if (!userId) {
+    if (!userId && !slug) {
       document.getElementById('storeName').textContent = 'Link inválido';
       showError('Parâmetro de usuário ausente.');
       return;
@@ -2921,6 +2934,24 @@
 
     document.getElementById('main').innerHTML = `
       <div class="state"><div class="spinner"></div><div class="state-sub">Carregando catálogo...</div></div>`;
+
+    if (!userId) {
+      try {
+        const found = await supabaseGet(
+          `catalog_settings?slug=eq.${encodeURIComponent(slug)}&catalog_public=eq.true&select=user_id&limit=1`
+        );
+        userId = found.length ? found[0].user_id : null;
+      } catch (e) {
+        console.error(e);
+        userId = null;
+      }
+      if (!userId) {
+        document.getElementById('storeName').textContent = 'Catálogo indisponível';
+        showError('Não encontramos uma loja com este endereço.');
+        return;
+      }
+    }
+    storeUserId = userId;
 
     try {
       const settings = await supabaseGet(
