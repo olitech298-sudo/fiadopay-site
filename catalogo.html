@@ -1279,6 +1279,30 @@
     .pedido-banner-row-name { font-weight: 500; }
     .pedido-banner-row-qty { color: #7c6ab5; font-size: 13px; margin: 0 8px; }
     .pedido-banner-row-price { font-weight: 600; color: #3B2C8A; }
+    .pedido-banner-customer {
+      padding: 12px 16px 14px;
+      border-top: 2px solid #e8e2f7;
+    }
+    .pedido-banner-customer-title {
+      font-size: 13px;
+      font-weight: 800;
+      color: #3B2C8A;
+      text-transform: uppercase;
+      letter-spacing: .04em;
+      margin-bottom: 6px;
+    }
+    .pedido-banner-field {
+      display: flex;
+      gap: 10px;
+      padding: 5px 0;
+      font-size: 14px;
+      color: #1a1a2e;
+      border-bottom: 1px solid #f0eef9;
+    }
+    .pedido-banner-field:last-child { border-bottom: none; }
+    .pedido-banner-field-label { color: #7c6ab5; min-width: 92px; flex-shrink: 0; }
+    .pedido-banner-field-value { font-weight: 500; overflow-wrap: anywhere; white-space: pre-line; }
+    .pedido-banner-field-value a { color: #5B3FB5; font-weight: 600; }
     .pedido-banner-total {
       display: flex;
       justify-content: space-between;
@@ -1925,7 +1949,74 @@
             <span>Total</span>
             <span>${formatPrice(cartTotal())}</span>
           </div>
+          ${renderOrderCustomer(readOrderCustomer())}
         </div>
+      </div>`;
+  }
+
+  // ── Dados do cliente no link do pedido ───────────────────
+  // Vão depois do "#" (#cliente=...): essa parte do endereço nunca é enviada
+  // a servidor nenhum, só o navegador de quem abre o link lê. São os mesmos
+  // dados que já estão no texto da mensagem do WhatsApp.
+  function encodeOrderCustomer(data) {
+    const bytes = new TextEncoder().encode(JSON.stringify(data));
+    let bin = '';
+    bytes.forEach(b => { bin += String.fromCharCode(b); });
+    return btoa(bin).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+  }
+
+  function readOrderCustomer() {
+    const m = window.location.hash.match(/[#&]cliente=([A-Za-z0-9_-]+)/);
+    if (!m) return null;
+    try {
+      let b64 = m[1].replace(/-/g, '+').replace(/_/g, '/');
+      while (b64.length % 4) b64 += '=';
+      const bytes = Uint8Array.from(atob(b64), c => c.charCodeAt(0));
+      const o = JSON.parse(new TextDecoder().decode(bytes));
+      if (!o || typeof o !== 'object') return null;
+      const cut = (v, n) => (typeof v === 'string' ? v.slice(0, n) : '');
+      return {
+        tipo: cut(o.k, 20), nome: cut(o.n, 100), telefone: cut(o.t, 30), pagamento: cut(o.p, 40),
+        endereco: cut(o.e, 400), obs: cut(o.o, 1000), quando: cut(o.d, 40), itens: cut(o.i, 4000),
+      };
+    } catch (_) {
+      return null;
+    }
+  }
+
+  function formatPhoneBr(digits) {
+    const d = String(digits || '').replace(/\D/g, '');
+    if (d.length === 11) return `(${d.slice(0, 2)}) ${d.slice(2, 7)}-${d.slice(7)}`;
+    if (d.length === 10) return `(${d.slice(0, 2)}) ${d.slice(2, 6)}-${d.slice(6)}`;
+    return d;
+  }
+
+  function renderOrderCustomer(c) {
+    if (!c || !c.nome) return '';
+    const field = (label, valueHtml) => valueHtml
+      ? `<div class="pedido-banner-field"><span class="pedido-banner-field-label">${label}</span><span class="pedido-banner-field-value">${valueHtml}</span></div>`
+      : '';
+    const digits = c.telefone.replace(/\D/g, '');
+    let quando = '';
+    const dt = c.quando ? new Date(c.quando) : null;
+    if (dt && !isNaN(dt)) {
+      quando = dt.toLocaleString('pt-BR', { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' });
+    }
+    // Itens com tamanho/cor (ex.: "1x Camiseta (M / Azul)") só aparecem aqui.
+    const itensComVariacao = /\(/.test(c.itens) ? c.itens : '';
+    const mapa = c.endereco
+      ? ` <a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(c.endereco)}" target="_blank" rel="noopener">ver no mapa</a>`
+      : '';
+    return `
+      <div class="pedido-banner-customer">
+        <div class="pedido-banner-customer-title">${c.tipo === 'encomenda' ? 'Dados da encomenda' : 'Dados do cliente'}</div>
+        ${field('Nome', escHtml(c.nome))}
+        ${field('Telefone', digits ? `<a href="tel:${escAttr(digits)}">${escHtml(formatPhoneBr(digits))}</a>` : '')}
+        ${field('Pagamento', escHtml(c.pagamento))}
+        ${field('Endereço', c.endereco ? escHtml(c.endereco) + mapa : '')}
+        ${field('Itens', escHtml(itensComVariacao))}
+        ${field('Observações', escHtml(c.obs))}
+        ${field('Pedido em', escHtml(quando))}
       </div>`;
   }
 
@@ -2031,7 +2122,10 @@
         if (notes) waLines += `\nObservações: ${notes}`;
 
         const encomendaPedidoEncoded = `${encodeURIComponent(_encomendaBaseProductName)}:1`;
-        const encomendaPedidoUrl = window.location.origin + window.location.pathname + '?user=' + storeUserId + '&pedido=' + encomendaPedidoEncoded;
+        const encomendaPedidoUrl = window.location.origin + window.location.pathname + '?user=' + storeUserId + '&pedido=' + encomendaPedidoEncoded +
+          '#cliente=' + encodeOrderCustomer({
+            k: 'encomenda', n: name, t: phone, o: notes || '', i: _encomendaProductName || '', d: new Date().toISOString(),
+          });
         waLines += `\n\n🔗 Ver produto da encomenda:\n${encomendaPedidoUrl}`;
 
         const waUrl = `https://wa.me/${storeWhatsapp}?text=${encodeURIComponent(waLines)}`;
@@ -2269,7 +2363,11 @@
         if (notes) waLines += `\nObservações: ${notes}`;
 
         const pedidoEncoded = [...cartSnapshot.entries()].map(([n, q]) => `${encodeURIComponent(n)}:${q}`).join('|');
-        const pedidoUrl = window.location.origin + window.location.pathname + '?user=' + storeUserId + '&pedido=' + pedidoEncoded;
+        const pedidoUrl = window.location.origin + window.location.pathname + '?user=' + storeUserId + '&pedido=' + pedidoEncoded +
+          '#cliente=' + encodeOrderCustomer({
+            n: name, t: phone, p: payment || '', e: address || '', o: notes || '',
+            i: descParts.join(', '), d: new Date().toISOString(),
+          });
         waLines += `\n\n🔗 Ver itens do pedido:\n${pedidoUrl}`;
         const waUrl = `https://wa.me/${storeWhatsapp}?text=${encodeURIComponent(waLines)}`;
 
