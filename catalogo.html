@@ -1267,18 +1267,30 @@
       padding: 12px 16px 0;
     }
     .pedido-banner-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      padding: 6px 0;
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      align-items: start;
+      gap: 10px;
+      padding: 8px 0;
       border-bottom: 1px solid #f0eef9;
       font-size: 14px;
       color: #1a1a2e;
     }
     .pedido-banner-row:last-child { border-bottom: none; }
-    .pedido-banner-row-name { font-weight: 500; }
-    .pedido-banner-row-qty { color: #7c6ab5; font-size: 13px; margin: 0 8px; }
-    .pedido-banner-row-price { font-weight: 600; color: #3B2C8A; }
+    .pedido-banner-row-qty {
+      min-width: 34px;
+      padding: 2px 6px;
+      border-radius: 8px;
+      background: #efeaff;
+      color: #5B3FB5;
+      font-size: 13px;
+      font-weight: 700;
+      text-align: center;
+    }
+    .pedido-banner-row-name { font-weight: 500; overflow-wrap: anywhere; line-height: 1.35; }
+    .pedido-banner-row-unit { display: block; font-size: 12px; font-weight: 400; color: #7c6ab5; margin-top: 2px; }
+    .pedido-banner-row-price { font-weight: 600; color: #3B2C8A; white-space: nowrap; }
+    .pedido-banner-count { font-size: 12px; font-weight: 600; color: #7c6ab5; margin-left: 6px; }
     .pedido-banner-customer {
       padding: 12px 16px 14px;
       border-top: 2px solid #e8e2f7;
@@ -1926,15 +1938,28 @@
   function renderPedidoBanner() {
     const el = document.getElementById('pedidoBanner');
     if (!el || cart.size === 0) return;
+    const customer = readOrderCustomer();
     let rows = '';
+    let units = 0;
     cart.forEach(item => {
+      units += item.qty;
+      const unit = item.qty > 1
+        ? `<span class="pedido-banner-row-unit">${formatPrice(item.price)} cada</span>`
+        : '';
+      const variants = orderVariantsFor(customer, item.name);
+      const variantLine = variants
+        ? `<span class="pedido-banner-row-unit">${escHtml(variants)}</span>`
+        : '';
       rows += `
         <div class="pedido-banner-row">
-          <span class="pedido-banner-row-name">${escHtml(item.name)}</span>
-          <span class="pedido-banner-row-qty">${item.qty}x</span>
+          <span class="pedido-banner-row-qty">${item.qty}×</span>
+          <span class="pedido-banner-row-name">${escHtml(item.name)}${variantLine}${unit}</span>
           <span class="pedido-banner-row-price">${formatPrice(item.price * item.qty)}</span>
         </div>`;
     });
+    const count = cart.size > 1
+      ? `<span class="pedido-banner-count">${cart.size} itens · ${units} un.</span>`
+      : '';
     el.innerHTML = `
       <div class="pedido-banner">
         <div class="pedido-banner-inner">
@@ -1946,10 +1971,10 @@
           </div>
           <div class="pedido-banner-items">${rows}</div>
           <div class="pedido-banner-total">
-            <span>Total</span>
+            <span>Total${count}</span>
             <span>${formatPrice(cartTotal())}</span>
           </div>
-          ${renderOrderCustomer(readOrderCustomer())}
+          ${renderOrderCustomer(customer)}
         </div>
       </div>`;
   }
@@ -1984,6 +2009,20 @@
     }
   }
 
+  // Tamanho/cor escolhidos para um produto, tirados do texto do pedido
+  // ("2x Camiseta (M / Azul), 1x Camiseta (G / Preto)" → "M / Azul (2), G / Preto (1)").
+  // Só conta o que vem DEPOIS do nome completo, então parênteses que fazem
+  // parte do próprio nome do produto não viram variação.
+  function orderVariantsFor(customer, productName) {
+    if (!customer || !customer.itens) return '';
+    const name = productName.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    const re = new RegExp(`(?:^|, )(\\d+)x ${name} \\(([^()]{1,80})\\)(?=, \\d+x |$)`, 'g');
+    const found = [];
+    let m;
+    while ((m = re.exec(customer.itens)) !== null) found.push(`${m[2]} (${m[1]})`);
+    return found.join(', ');
+  }
+
   function formatPhoneBr(digits) {
     const d = String(digits || '').replace(/\D/g, '');
     if (d.length === 11) return `(${d.slice(0, 2)}) ${d.slice(2, 7)}-${d.slice(7)}`;
@@ -2002,8 +2041,6 @@
     if (dt && !isNaN(dt)) {
       quando = dt.toLocaleString('pt-BR', { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' });
     }
-    // Itens com tamanho/cor (ex.: "1x Camiseta (M / Azul)") só aparecem aqui.
-    const itensComVariacao = /\(/.test(c.itens) ? c.itens : '';
     const mapa = c.endereco
       ? ` <a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(c.endereco)}" target="_blank" rel="noopener">ver no mapa</a>`
       : '';
@@ -2014,7 +2051,6 @@
         ${field('Telefone', digits ? `<a href="tel:${escAttr(digits)}">${escHtml(formatPhoneBr(digits))}</a>` : '')}
         ${field('Pagamento', escHtml(c.pagamento))}
         ${field('Endereço', c.endereco ? escHtml(c.endereco) + mapa : '')}
-        ${field('Itens', escHtml(itensComVariacao))}
         ${field('Observações', escHtml(c.obs))}
         ${field('Pedido em', escHtml(quando))}
       </div>`;
