@@ -153,6 +153,7 @@ a { color: var(--primary-2); }
 .plan { display: flex; flex-direction: column; border: 1px solid var(--line); border-radius: var(--radius); padding: 32px; background: #fff; }
 .plan h3 { font-size: 1.15rem; color: var(--muted); font-weight: 600; }
 .plan-price { font-family: var(--font-display); font-weight: 700; font-size: 2rem; color: var(--ink); margin-top: 8px; line-height: 1.2; }
+.plan-per { font-family: var(--font); font-weight: 400; font-size: 1rem; color: var(--muted); letter-spacing: 0; }
 .plan-desc { color: var(--muted); margin-top: 4px; }
 .plan .ticks { margin-bottom: 24px; }
 .plan-note { font-size: .88rem; color: var(--muted); margin-top: auto; padding-bottom: 16px; }
