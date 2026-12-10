@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>FiaPay – Gestão de negócios e clientes para o pequeno comércio</title>
-  <meta name="description" content="Clientes, vendas à vista e a prazo, caixa, estoque, encomendas e relatórios do seu negócio em um só app. Receba por PIX e envie guias e extratos pelo WhatsApp. Grátis na Google Play.">
+  <meta name="description" content="Clientes, vendas à vista e a prazo, caixa, estoque, encomendas e relatórios em um só app. Extratos, comprovantes, termos e orçamentos em PDF com a sua logo, enviados pelo WhatsApp. Grátis na Google Play.">
   <link rel="canonical" href="https://www.fiapay.com.br/">
   <meta name="theme-color" content="#2D0C57">
   <meta name="robots" content="index, follow">
@@ -26,8 +26,8 @@
   <link rel="apple-touch-icon" href="/assets/img/logo-192.png">
   <link rel="preload" as="font" type="font/ttf" href="/assets/fonts/outfit-700.ttf" crossorigin>
   <link rel="preload" as="image" href="/assets/telas/painel-720.webp" imagesrcset="/assets/telas/painel-360.webp 360w, /assets/telas/painel-720.webp 720w" imagesizes="(max-width: 560px) 260px, 320px" fetchpriority="high">
-  <link rel="stylesheet" href="/assets/site.css?v=5">
-  <script src="/assets/site.js?v=4" defer></script>
+  <link rel="stylesheet" href="/assets/site.css?v=7">
+  <script src="/assets/site.js?v=8" defer></script>
 
   <script type="application/ld+json">
   {
@@ -62,6 +62,7 @@
 <!-- Ícones Lucide (lucide.dev, licença ISC), embutidos para não depender de terceiros -->
 <svg class="sprite" aria-hidden="true" focusable="false">
   <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+  <symbol id="i-file-text" viewBox="0 0 24 24"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></symbol>
   <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></symbol>
   <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 6h16"/><path d="M4 12h16"/><path d="M4 18h16"/></symbol>
   <symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></symbol>
@@ -84,6 +85,7 @@
 
     <nav class="nav" id="menu" aria-label="Menu principal">
       <a href="#funcionalidades">Funcionalidades</a>
+      <a href="#documentos">Documentos</a>
       <a href="#planos">Planos</a>
       <a href="#duvidas">Dúvidas</a>
       <a href="#contato">Contato</a>
@@ -137,13 +139,13 @@
 
       <article class="feature reveal">
         <div class="feature-text">
-          <p class="kicker">Clientes</p>
+          <p class="kicker">Clientes e dívidas</p>
           <h3>Cada cliente com o histórico completo</h3>
-          <p>No perfil do cliente ficam as compras, os pagamentos e o que está em aberto. A lista de clientes com débito mostra o valor, o vencimento e os dias de atraso de cada um.</p>
+          <p>No perfil do cliente ficam as compras, os pagamentos e o saldo em aberto. A lista de clientes com débito mostra o valor, o vencimento e os dias de atraso de cada um.</p>
           <ul class="ticks">
-            <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>Filtro por em atraso e no prazo</li>
-            <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>Classificação de quem paga em dia</li>
-            <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>Cobrança pelo WhatsApp, com registro de quando foi feita</li>
+            <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>Pagamento total ou parcial, com o saldo atualizado na hora</li>
+            <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>Vencimentos no calendário e aviso diário no celular</li>
+            <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>Registro de quando cada cliente foi cobrado</li>
           </ul>
         </div>
         <div class="feature-media duo">
@@ -154,61 +156,153 @@
 
       <article class="feature feature-rev reveal">
         <div class="feature-text">
-          <p class="kicker">Vendas e recebimentos</p>
-          <h3>Toque na venda e veja quanto falta receber</h3>
-          <p>Cada venda mostra o valor da compra, o saldo em aberto, o vencimento e quem vendeu. Quando o cliente pagar, registre o pagamento ali mesmo, no total ou em parte.</p>
+          <p class="kicker">Vendas e caixa</p>
+          <h3>Venda a prazo e venda à vista, cada uma no seu lugar</h3>
+          <p>Registre a venda a prazo com parcelas, entrada e vencimento. As vendas à vista vão para o caixa, que soma o dia por forma de pagamento. Toque numa venda e veja quanto falta receber.</p>
           <ul class="ticks">
-            <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>Contagem dos dias até o vencimento</li>
-            <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>Saldo atualizado assim que o cliente paga</li>
-            <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>Cobrança por PIX com QR Code</li>
+            <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>Dinheiro, PIX, cartão ou outra forma de pagamento</li>
+            <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>Juros por atraso com a taxa que você definir</li>
+            <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>Histórico de todas as transações</li>
           </ul>
         </div>
-        <div class="feature-media">
-          <div class="phone phone-dim"><img src="/assets/telas/venda-720.webp" srcset="/assets/telas/venda-360.webp 360w, /assets/telas/venda-720.webp 720w" sizes="(max-width: 560px) 60vw, 280px" width="720" height="1561" alt="Venda a prazo aberta com valor da compra, saldo em aberto, vencimento, vendedor, botão Registrar Pagamento e opção Cobrar por PIX" loading="lazy" decoding="async"></div>
+        <div class="feature-media duo">
+          <div class="phone phone-dim"><img src="/assets/telas/venda-720.webp" srcset="/assets/telas/venda-360.webp 360w, /assets/telas/venda-720.webp 720w" sizes="(max-width: 560px) 44vw, 240px" width="720" height="1561" alt="Venda a prazo aberta com valor da compra, saldo em aberto, vencimento, vendedor, botão Registrar Pagamento e opção Cobrar por PIX" loading="lazy" decoding="async"></div>
+          <div class="phone"><img src="/assets/telas/caixa-720.webp" srcset="/assets/telas/caixa-360.webp 360w, /assets/telas/caixa-720.webp 720w" sizes="(max-width: 560px) 44vw, 240px" width="720" height="1561" alt="Caixa com o total do dia, as vendas à vista e a forma de pagamento de cada uma" loading="lazy" decoding="async"></div>
         </div>
       </article>
+    </div>
+  </section>
 
+  <!-- DOCUMENTOS -->
+  <section class="docs-sec" id="documentos" aria-labelledby="docs-title">
+    <div class="wrap">
+      <header class="sec-head">
+        <p class="kicker">Documentos</p>
+        <h2 id="docs-title">Documentos prontos para enviar, com a cara do seu negócio</h2>
+        <p>O FiaPay gera em PDF os papéis do dia a dia: extratos, comprovantes, termos, orçamentos e relatórios. No Premium, todos saem com a sua logo e os dados da loja.</p>
+      </header>
+
+      <div class="docs" data-docs>
+        <div class="docs-list" role="tablist" aria-label="Documentos do FiaPay" aria-orientation="vertical">
+          <button type="button" role="tab" id="tab-extrato" aria-controls="doc-extrato"><b>Extrato do cliente</b><span>Compras, pagamentos e saldo</span></button>
+          <button type="button" role="tab" id="tab-aberto" aria-controls="doc-aberto"><b>Comprovante de venda em aberto</b><span>Valor, vencimento e saldo devedor</span></button>
+          <button type="button" role="tab" id="tab-recibo" aria-controls="doc-recibo"><b>Comprovante de pagamento</b><span>Cada valor recebido, total ou parcial</span></button>
+          <button type="button" role="tab" id="tab-termo" aria-controls="doc-termo"><b>Termo de reconhecimento de dívida</b><span>Assinado pelo cliente na tela</span></button>
+          <button type="button" role="tab" id="tab-guia" aria-controls="doc-guia"><b>Guia de pagamento</b><span>Com QR Code PIX e chave</span></button>
+          <button type="button" role="tab" id="tab-orcamento" aria-controls="doc-orcamento"><b>Orçamento</b><span>Itens, quantidades e validade</span></button>
+          <button type="button" role="tab" id="tab-resumo" aria-controls="doc-resumo"><b>Relatórios financeiros</b><span>Resumo do negócio, contas a receber e mais</span></button>
+          <button type="button" role="tab" id="tab-estoque" aria-controls="doc-estoque"><b>Relatório de estoque</b><span>Quantidade, preço e valor de cada produto</span></button>
+          <button type="button" role="tab" id="tab-lista" aria-controls="doc-lista"><b>Lista de compras</b><span>Soma o que as encomendas pedem</span></button>
+        </div>
+
+        <div class="docs-view">
+          <figure class="doc-panel" role="tabpanel" id="doc-extrato" aria-labelledby="tab-extrato">
+            <div class="doc-paper"><img src="/assets/docs/extrato-900.webp" srcset="/assets/docs/extrato-480.webp 480w, /assets/docs/extrato-900.webp 900w" sizes="(max-width: 560px) 88vw, 440px" width="900" height="1273" alt="Extrato do cliente em PDF com a logo da loja, dados do cliente, resumo financeiro, compras em aberto e bloco Como pagar com QR Code PIX" loading="lazy" decoding="async"></div>
+            <figcaption><span class="doc-tags"><span>PDF</span><span>Imagem</span><span>Texto no WhatsApp</span></span>Escolha o recorte: desde a última quitação, só o que está em aberto ou o histórico completo.</figcaption>
+          </figure>
+          <figure class="doc-panel" role="tabpanel" id="doc-aberto" aria-labelledby="tab-aberto">
+            <div class="doc-paper"><img src="/assets/docs/comprovante-aberto-900.webp" srcset="/assets/docs/comprovante-aberto-480.webp 480w, /assets/docs/comprovante-aberto-900.webp 900w" sizes="(max-width: 560px) 88vw, 440px" width="900" height="1273" alt="Comprovante de conta pendente com a logo da loja, cliente, produto, data da compra, vencimento e saldo devedor" loading="lazy" decoding="async"></div>
+            <figcaption><span class="doc-tags"><span>PDF</span><span>Imagem</span></span>Se quiser, o comprovante já leva o QR Code PIX para o cliente pagar. Quando a conta é quitada, sai o comprovante de conta paga.</figcaption>
+          </figure>
+          <figure class="doc-panel" role="tabpanel" id="doc-recibo" aria-labelledby="tab-recibo">
+            <div class="doc-paper"><img src="/assets/docs/recibo-pagamento-900.webp" srcset="/assets/docs/recibo-pagamento-480.webp 480w, /assets/docs/recibo-pagamento-900.webp 900w" sizes="(max-width: 560px) 88vw, 440px" width="900" height="1273" alt="Comprovante de pagamento com a logo da loja, cliente, data, valor total, forma de pagamento PIX e valor pago" loading="lazy" decoding="async"></div>
+            <figcaption><span class="doc-tags"><span>PDF</span><span>Imagem</span></span>Também há comprovante para venda à vista e para parcelas em aberto, com uma mensagem de agradecimento que você mesmo escreve.</figcaption>
+          </figure>
+          <figure class="doc-panel" role="tabpanel" id="doc-termo" aria-labelledby="tab-termo">
+            <div class="doc-paper"><img src="/assets/docs/termo-900.webp" srcset="/assets/docs/termo-480.webp 480w, /assets/docs/termo-900.webp 900w" sizes="(max-width: 560px) 88vw, 440px" width="900" height="1273" alt="Termo de reconhecimento de dívida com dados do devedor, da dívida e do credor e a assinatura do cliente" loading="lazy" decoding="async"></div>
+            <figcaption><span class="doc-tags"><span>PDF</span></span>O cliente assina com o dedo na tela do celular. O termo assinado fica guardado nos documentos do cliente.</figcaption>
+          </figure>
+          <figure class="doc-panel" role="tabpanel" id="doc-guia" aria-labelledby="tab-guia">
+            <div class="doc-paper"><img src="/assets/docs/guia-900.webp" srcset="/assets/docs/guia-480.webp 480w, /assets/docs/guia-900.webp 900w" sizes="(max-width: 560px) 88vw, 440px" width="900" height="1273" alt="Guia de pagamento com a logo da loja, vencimento, valor, compras em aberto, dados do cliente e bloco Pague com PIX" loading="lazy" decoding="async"></div>
+            <figcaption><span class="doc-tags"><span>PDF</span></span>Organizada como um boleto, com o valor em aberto e o PIX do seu negócio. Não é boleto bancário: o pagamento é feito pelo PIX.</figcaption>
+          </figure>
+          <figure class="doc-panel" role="tabpanel" id="doc-orcamento" aria-labelledby="tab-orcamento">
+            <div class="doc-paper"><img src="/assets/docs/orcamento-900.webp" srcset="/assets/docs/orcamento-480.webp 480w, /assets/docs/orcamento-900.webp 900w" sizes="(max-width: 560px) 88vw, 440px" width="900" height="1273" alt="Orçamento número 0042 com a logo da loja, itens, quantidades, valores, total e observações" loading="lazy" decoding="async"></div>
+            <figcaption><span class="doc-tags"><span>PDF</span></span>Monte o orçamento com os itens e mande para o cliente antes de fechar a venda.</figcaption>
+          </figure>
+          <figure class="doc-panel" role="tabpanel" id="doc-resumo" aria-labelledby="tab-resumo">
+            <div class="doc-paper"><img src="/assets/docs/resumo-900.webp" srcset="/assets/docs/resumo-480.webp 480w, /assets/docs/resumo-900.webp 900w" sizes="(max-width: 560px) 88vw, 440px" width="900" height="1273" alt="Resumo do Negócio em PDF com saldo do período, vendas, recebimentos, despesas e comparação com o período anterior" loading="lazy" decoding="async"></div>
+            <figcaption><span class="doc-tags"><span>PDF</span><span>Planilha</span></span>Resumo do negócio, contas a receber, dívidas em aberto, transações, caixa e despesas.</figcaption>
+          </figure>
+          <figure class="doc-panel" role="tabpanel" id="doc-estoque" aria-labelledby="tab-estoque">
+            <div class="doc-paper"><img src="/assets/docs/estoque-900.webp" srcset="/assets/docs/estoque-480.webp 480w, /assets/docs/estoque-900.webp 900w" sizes="(max-width: 560px) 88vw, 440px" width="900" height="1273" alt="Relatório de estoque com produtos, quantidades, preços, totais e destaque para estoque baixo e zerado" loading="lazy" decoding="async"></div>
+            <figcaption><span class="doc-tags"><span>PDF</span></span>Mostra o que está acabando, o que zerou e quanto vale o que está na prateleira.</figcaption>
+          </figure>
+          <figure class="doc-panel" role="tabpanel" id="doc-lista" aria-labelledby="tab-lista">
+            <div class="doc-paper"><img src="/assets/docs/lista-compras-900.webp" srcset="/assets/docs/lista-compras-480.webp 480w, /assets/docs/lista-compras-900.webp 900w" sizes="(max-width: 560px) 88vw, 440px" width="900" height="1273" alt="Lista de compras somada das encomendas, com quantidades e as encomendas incluídas" loading="lazy" decoding="async"></div>
+            <figcaption><span class="doc-tags"><span>PDF</span><span>Copiar</span><span>Imprimir</span></span>Junta os itens de todas as encomendas escolhidas, já somados, para você comprar de uma vez.</figcaption>
+          </figure>
+        </div>
+      </div>
+      <p class="docs-foot">Documentos reais gerados pelo app, com dados de uma loja de exemplo. A logo nos documentos faz parte do Premium. No plano Grátis há um limite mensal de comprovantes, extratos e relatórios.</p>
+    </div>
+  </section>
+
+  <!-- COBRANÇA PELO WHATSAPP -->
+  <section class="chat-sec" id="cobranca" aria-labelledby="chat-title">
+    <div class="wrap">
+    <div class="feature">
+      <div class="feature-text reveal">
+        <p class="kicker">Cobranças e WhatsApp</p>
+        <h2 id="chat-title">Cobrança pelo WhatsApp, sem constrangimento</h2>
+        <p>Escolha o cliente e o que enviar. O FiaPay monta a mensagem com os valores, anexa o documento e abre o WhatsApp pronto. Você confere e aperta enviar.</p>
+        <ul class="ticks">
+          <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>Extrato em texto, PDF ou imagem</li>
+          <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>Comprovante de cada pagamento recebido</li>
+          <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>Mensagem de cobrança com o seu texto (Premium)</li>
+          <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>Registro de quando cada cliente foi cobrado</li>
+        </ul>
+        <p class="feature-note">O envio é feito por você. O FiaPay não manda mensagens sozinho.</p>
+      </div>
+      <figure class="chat reveal" aria-label="Exemplo de conversa de cobrança pelo WhatsApp, com dados fictícios">
+        <div class="chat-head"><span class="chat-avatar" aria-hidden="true">AP</span><span><b>Ana Paula Ribeiro</b><small>conversa de exemplo</small></span></div>
+        <div class="chat-body">
+          <div class="msg out">
+            <span class="msg-file"><svg class="i" aria-hidden="true"><use href="#i-file-text"/></svg><span><b>comprovante_conta.pdf</b><small>PDF · Mercadinho Bom Preço</small></span></span>
+            <p>Olá, Ana Paula Ribeiro! 👋<br><br>Segue abaixo o seu extrato atualizado com os valores em aberto:<br><br>📋 ITENS EM ABERTO<br>• Produto: Compras da semana<br>• Data da compra: 03/12/2026<br>• Vencimento: 18/12/2026<br>• Valor: R$ 148,90<br><br>💰 Saldo total em aberto: R$ 148,90<br><br>Em caso de dúvidas, entre em contato.</p>
+            <time>09:12</time>
+          </div>
+          <div class="msg in"><p>Oi! Passo aí no sábado e pago pelo PIX.</p><time>09:40</time></div>
+          <div class="msg out">
+            <span class="msg-file"><svg class="i" aria-hidden="true"><use href="#i-file-text"/></svg><span><b>comprovante_pagamento.png</b><small>Imagem · Comprovante de pagamento</small></span></span>
+            <p>Comprovante de pagamento de R$ 148,90 recebido de Ana Paula Ribeiro</p>
+            <time>sáb 10:05</time>
+          </div>
+          <div class="msg in"><p>Obrigada!</p><time>sáb 10:06</time></div>
+        </div>
+        <figcaption>Exemplo com dados fictícios. As mensagens da direita são as que o app monta.</figcaption>
+      </figure>
+    </div>
+    </div>
+  </section>
+
+  <!-- MAIS FUNCIONALIDADES -->
+  <section class="features features-more" aria-label="Produtos, encomendas e relatórios">
+    <div class="wrap">
       <article class="feature reveal">
         <div class="feature-text">
-          <p class="kicker">Guias e extratos</p>
-          <h3>Cobrança clara, sem constrangimento</h3>
-          <p>Gere uma guia de pagamento em PDF com o valor em aberto, as compras e o QR Code PIX do seu negócio. O extrato do cliente vai pelo WhatsApp com compras, pagamentos e saldo.</p>
+          <p class="kicker">Produtos e estoque</p>
+          <h3>O estoque sob controle, com catálogo para divulgar</h3>
+          <p>Cadastre produtos com preço, categoria e quantidade. O app avisa o que está acabando, mostra o que zerou e soma quanto vale o estoque.</p>
           <ul class="ticks">
-            <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>Guia com QR Code PIX e chave</li>
-            <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>Extrato desde a última quitação ou completo</li>
-            <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>Sua logo nos documentos (Premium)</li>
+            <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>Foto do produto (Premium) ou ícone</li>
+            <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>Busca por código de barras</li>
+            <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>Catálogo online com pedidos pelo link (Premium)</li>
           </ul>
         </div>
         <div class="feature-media">
-          <figure class="paper"><img src="/assets/telas/guia-1100.webp" srcset="/assets/telas/guia-640.webp 640w, /assets/telas/guia-1100.webp 1100w" sizes="(max-width: 560px) 92vw, 520px" width="1100" height="974" alt="Guia de pagamento em PDF com vencimento, valor, compras em aberto e o bloco Pague com PIX com QR Code" loading="lazy" decoding="async"></figure>
+          <div class="phone"><img src="/assets/telas/estoque-720.webp" srcset="/assets/telas/estoque-360.webp 360w, /assets/telas/estoque-720.webp 720w" sizes="(max-width: 560px) 60vw, 280px" width="720" height="1561" alt="Estoque com quantidade, preço e total de cada produto, destacando estoque baixo e zerado" loading="lazy" decoding="async"></div>
         </div>
       </article>
 
       <article class="feature feature-rev reveal">
-        <div class="feature-text">
-          <p class="kicker">Caixa e estoque</p>
-          <h3>O caixa do dia e o estoque sob controle</h3>
-          <p>O caixa soma as vendas do dia por forma de pagamento. No estoque você vê o que está acabando, o que zerou e quanto vale o que está na prateleira.</p>
-          <ul class="ticks">
-            <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>Total do dia, do mês ou de qualquer data</li>
-            <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>Aviso de estoque baixo e sem estoque</li>
-            <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>Relatórios em PDF</li>
-          </ul>
-        </div>
-        <div class="feature-media duo">
-          <div class="phone"><img src="/assets/telas/caixa-720.webp" srcset="/assets/telas/caixa-360.webp 360w, /assets/telas/caixa-720.webp 720w" sizes="(max-width: 560px) 44vw, 240px" width="720" height="1561" alt="Caixa com o total do dia, as vendas à vista e a forma de pagamento de cada uma" loading="lazy" decoding="async"></div>
-          <div class="phone"><img src="/assets/telas/estoque-720.webp" srcset="/assets/telas/estoque-360.webp 360w, /assets/telas/estoque-720.webp 720w" sizes="(max-width: 560px) 44vw, 240px" width="720" height="1561" alt="Estoque com quantidade, preço e total de cada produto, destacando estoque baixo e zerado" loading="lazy" decoding="async"></div>
-        </div>
-      </article>
-
-      <article class="feature reveal">
         <div class="feature-text">
           <p class="kicker">Encomendas</p>
           <h3>Pedidos com data de entrega, do preparo ao balcão</h3>
           <p>Anote o que o cliente pediu e para quando. Acompanhe o que está a fazer, pronto e entregue, e transforme a encomenda em venda quando entregar.</p>
           <ul class="ticks">
             <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>Destaque para o que entrega hoje</li>
-            <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>Lista de compras somada das encomendas</li>
+            <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>Lista de compras somada, para copiar, imprimir ou salvar em PDF</li>
             <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>Aviso ao cliente pelo WhatsApp</li>
           </ul>
         </div>
@@ -217,14 +311,14 @@
         </div>
       </article>
 
-      <article class="feature feature-rev reveal">
+      <article class="feature reveal">
         <div class="feature-text">
           <p class="kicker">Relatórios</p>
           <h3>Os números do mês numa tela só</h3>
           <p>O Resumo do Negócio junta vendas, recebimentos e despesas e mostra o saldo do período. Os relatórios separam o que está em dia do que está atrasado.</p>
           <ul class="ticks">
             <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>Entrou, saiu e saldo do período</li>
-            <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>Total a receber e inadimplência</li>
+            <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>Total a receber, inadimplência e despesas</li>
             <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>Exportação em PDF e planilha</li>
           </ul>
           <p class="feature-note">Relatórios avançados fazem parte do Premium, com 30 dias grátis para testar.</p>
@@ -333,6 +427,14 @@
           <p>Não. Só você usa o app. Seus clientes recebem extratos, guias e comprovantes pelo WhatsApp.</p>
         </details>
         <details>
+          <summary>O FiaPay manda cobrança automática para o cliente?<svg class="i" aria-hidden="true"><use href="#i-chevron-down"/></svg></summary>
+          <p>Não. O app monta a mensagem e o documento e abre o WhatsApp pronto, mas quem envia é você. Assim nenhuma cobrança sai sem você conferir.</p>
+        </details>
+        <details>
+          <summary>Posso colocar a logo da minha loja nos documentos?<svg class="i" aria-hidden="true"><use href="#i-chevron-down"/></svg></summary>
+          <p>Sim, no Premium. A logo e os dados da loja aparecem nos extratos, comprovantes, termos, orçamentos e nos principais relatórios.</p>
+        </details>
+        <details>
           <summary>Se eu trocar ou perder o celular, perco meus dados?<svg class="i" aria-hidden="true"><use href="#i-chevron-down"/></svg></summary>
           <p>Não. Os dados ficam na nuvem, ligados à sua conta. Instale o FiaPay no celular novo e entre com a mesma conta Google.</p>
         </details>
@@ -379,6 +481,7 @@
     <nav class="footer-col" aria-label="Produto">
       <h3>Produto</h3>
       <a href="#funcionalidades">Funcionalidades</a>
+      <a href="#documentos">Documentos</a>
       <a href="#planos">Planos</a>
       <a href="#duvidas">Dúvidas frequentes</a>
       <a href="https://play.google.com/store/apps/details?id=com.fiapay.app" target="_blank" rel="noopener">Google Play</a>

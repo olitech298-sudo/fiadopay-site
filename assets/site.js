@@ -102,6 +102,46 @@
     });
   }
 
+  // Visualizador de documentos (abas): sem JS todos os documentos ficam visíveis em lista.
+  document.querySelectorAll('[data-docs]').forEach(function (box) {
+    var tabs = Array.prototype.slice.call(box.querySelectorAll('[role="tab"]'));
+    var panels = Array.prototype.slice.call(box.querySelectorAll('[role="tabpanel"]'));
+    if (!tabs.length) return;
+    box.classList.add('docs-ready');
+    function select(i, focus) {
+      tabs.forEach(function (t, j) {
+        var on = i === j;
+        t.setAttribute('aria-selected', on ? 'true' : 'false');
+        t.tabIndex = on ? 0 : -1;
+        panels[j].hidden = !on;
+      });
+      if (focus) tabs[i].focus();
+    }
+    tabs.forEach(function (t, i) {
+      t.addEventListener('click', function () { select(i, false); });
+      t.addEventListener('keydown', function (e) {
+        var k = e.key, n = tabs.length, to = -1;
+        if (k === 'ArrowDown' || k === 'ArrowRight') to = (i + 1) % n;
+        else if (k === 'ArrowUp' || k === 'ArrowLeft') to = (i - 1 + n) % n;
+        else if (k === 'Home') to = 0;
+        else if (k === 'End') to = n - 1;
+        if (to >= 0) { e.preventDefault(); select(to, true); }
+      });
+    });
+    select(0, false);
+    // Perto da seção, carrega todos os documentos para a troca de aba ser imediata.
+    var imgs = box.querySelectorAll('[role="tabpanel"] img');
+    function warm() { imgs.forEach(function (img) { img.loading = 'eager'; }); }
+    if ('IntersectionObserver' in window) {
+      var near = new IntersectionObserver(function (entries) {
+        if (entries.some(function (en) { return en.isIntersecting; })) { warm(); near.disconnect(); }
+      }, { rootMargin: '600px 0px' });
+      near.observe(box);
+    } else {
+      warm();
+    }
+  });
+
   // Entrada suave dos blocos
   var items = document.querySelectorAll('.reveal');
   if (reduceMotion || !('IntersectionObserver' in window)) {
