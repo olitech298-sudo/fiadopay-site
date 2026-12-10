@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>FiaPay – Gestão de clientes, vendas a prazo e caixa para pequenos negócios</title>
-  <meta name="description" content="Controle clientes, fiados (vendas a prazo), pagamentos, caixa, estoque e relatórios em um só aplicativo. Gere extratos e comprovantes em PDF e cobre pelo WhatsApp. Grátis na Google Play.">
+  <title>FiaPay – Controle de fiado, vendas a prazo e caixa para pequenos negócios</title>
+  <meta name="description" content="Registre vendas a prazo, saiba quem deve e quanto, receba por PIX e feche o caixa do dia. Guias de pagamento, extratos, estoque, encomendas e relatórios. Grátis na Google Play.">
   <link rel="canonical" href="https://www.fiapay.com.br/">
   <meta name="theme-color" content="#2D0C57">
   <meta name="robots" content="index, follow">
@@ -13,8 +13,8 @@
   <meta property="og:type" content="website">
   <meta property="og:locale" content="pt_BR">
   <meta property="og:site_name" content="FiaPay">
-  <meta property="og:title" content="FiaPay – Seu negócio mais organizado">
-  <meta property="og:description" content="Clientes, vendas a prazo, pagamentos, caixa e estoque em um só app. Grátis na Google Play.">
+  <meta property="og:title" content="FiaPay – O fiado do seu comércio, organizado no celular">
+  <meta property="og:description" content="Vendas a prazo, cobrança, caixa e estoque em um só app. Grátis na Google Play.">
   <meta property="og:url" content="https://www.fiapay.com.br/">
   <meta property="og:image" content="https://www.fiapay.com.br/assets/img/og-fiapay.jpg">
   <meta property="og:image:width" content="1200">
@@ -24,9 +24,10 @@
 
   <link rel="icon" type="image/png" sizes="64x64" href="/assets/img/logo-64.png">
   <link rel="apple-touch-icon" href="/assets/img/logo-192.png">
-  <link rel="preload" as="image" href="/assets/telas/painel.jpg" fetchpriority="high">
-  <link rel="stylesheet" href="/assets/site.css?v=3">
-  <script src="/assets/site.js?v=3" defer></script>
+  <link rel="preload" as="font" type="font/ttf" href="/assets/fonts/outfit-700.ttf" crossorigin>
+  <link rel="preload" as="image" href="/assets/telas/painel-720.webp" imagesrcset="/assets/telas/painel-360.webp 360w, /assets/telas/painel-720.webp 720w" imagesizes="(max-width: 560px) 260px, 320px" fetchpriority="high">
+  <link rel="stylesheet" href="/assets/site.css?v=4">
+  <script src="/assets/site.js?v=4" defer></script>
 
   <script type="application/ld+json">
   {
@@ -47,7 +48,7 @@
         "inLanguage": "pt-BR",
         "url": "https://www.fiapay.com.br/",
         "downloadUrl": "https://play.google.com/store/apps/details?id=com.fiapay.app",
-        "description": "Aplicativo de gestão para pequenos negócios: clientes, vendas a prazo (fiado), pagamentos, caixa, estoque, relatórios e documentos em PDF.",
+        "description": "Aplicativo de gestão para pequenos negócios: clientes, vendas a prazo (fiado), pagamentos, caixa, estoque, encomendas, relatórios e documentos em PDF.",
         "offers": { "@type": "Offer", "price": "0", "priceCurrency": "BRL" }
       }
     ]
@@ -58,49 +59,37 @@
 
 <a class="skip" href="#conteudo">Pular para o conteúdo</a>
 
-<!-- Ícones (usados com <use href="#i-...">) -->
+<!-- Ícones Lucide (lucide.dev, licença ISC), embutidos para não depender de terceiros -->
 <svg class="sprite" aria-hidden="true" focusable="false">
-  <symbol id="i-users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></symbol>
-  <symbol id="i-card" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20M6 15h4"/></symbol>
-  <symbol id="i-box" viewBox="0 0 24 24"><path d="M21 8l-9-5-9 5v8l9 5 9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/></symbol>
-  <symbol id="i-register" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 8h10M7 12h2M11 12h2M15 12h2M7 16h2M11 16h2M15 16h2"/></symbol>
-  <symbol id="i-chart" viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></symbol>
-  <symbol id="i-clipboard" viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V2.5h6V4M9 10h6M9 14h6M9 18h3"/></symbol>
-  <symbol id="i-store" viewBox="0 0 24 24"><path d="M3 9l1.5-5h15L21 9M4 9v11h16V9M3 9h18"/><path d="M9.5 20v-6h5v6"/></symbol>
-  <symbol id="i-chat" viewBox="0 0 24 24"><path d="M21 12a9 9 0 0 1-13.5 7.8L3 21l1.2-4.5A9 9 0 1 1 21 12z"/><path d="M8.5 10.5h7M8.5 13.5h4.5"/></symbol>
-  <symbol id="i-file" viewBox="0 0 24 24"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></symbol>
-  <symbol id="i-history" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 2.6-6.4L3 8"/><path d="M3 3v5h5M12 7v5l3 2"/></symbol>
-  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></symbol>
-  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
-  <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
-  <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 16V11a6 6 0 1 1 12 0v5l2 2H4z"/><path d="M10 21h4"/></symbol>
-  <symbol id="i-cloud" viewBox="0 0 24 24"><path d="M7 18a5 5 0 1 1 .9-9.9A6 6 0 0 1 19 10a4 4 0 0 1-1 8z"/></symbol>
-  <symbol id="i-team" viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.5"/><path d="M5 20a7 7 0 0 1 14 0"/></symbol>
-  <symbol id="i-receipt" viewBox="0 0 24 24"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6M9 16h3"/></symbol>
-  <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></symbol>
-  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
-  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
-  <symbol id="i-monitor" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 6h16"/><path d="M4 12h16"/><path d="M4 18h16"/></symbol>
+  <symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></symbol>
+  <symbol id="i-chevron-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></symbol>
+  <symbol id="i-cloud" viewBox="0 0 24 24"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></symbol>
+  <symbol id="i-shield-check" viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></symbol>
+  <symbol id="i-message-circle" viewBox="0 0 24 24"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></symbol>
+  <symbol id="i-monitor" viewBox="0 0 24 24"><rect width="20" height="14" x="2" y="3" rx="2"/><path d="M8 21h8"/><path d="M12 17v4"/></symbol>
   <symbol id="i-play" viewBox="0 0 24 24"><path class="fill" d="M3.6 2.3c-.3.3-.4.8-.4 1.4v16.6c0 .6.2 1.1.4 1.4l.1.1 9.3-9.3v-.2L3.7 2.2z"/><path class="fill" d="M16.1 15.6L13 12.5v-.2l3.1-3.1.1.1 3.7 2.1c1 .6 1 1.6 0 2.2l-3.7 2.1z"/><path class="fill" d="M16.2 15.5L13 12.4l-9.4 9.4c.4.4 1 .4 1.6.1l11-6.4"/><path class="fill" d="M16.2 9.3l-11-6.3c-.7-.4-1.3-.3-1.6.1L13 12.4z"/></symbol>
 </svg>
 
-<!-- CABEÇALHO -->
 <header class="topbar" id="topo">
   <div class="wrap topbar-in">
     <a class="brand" href="#inicio" aria-label="FiaPay, voltar ao início">
-      <img src="/assets/img/logo-64.png" width="36" height="36" alt="">
+      <img src="/assets/img/logo-64.png" width="32" height="32" alt="">
       <span>Fia<b>Pay</b></span>
     </a>
 
     <nav class="nav" id="menu" aria-label="Menu principal">
-      <a href="#inicio">Início</a>
       <a href="#funcionalidades">Funcionalidades</a>
-      <a href="#beneficios">Benefícios</a>
       <a href="#planos">Planos</a>
+      <a href="#duvidas">Dúvidas</a>
       <a href="#contato">Contato</a>
       <div class="nav-actions">
-        <button type="button" class="btn btn-ghost" data-login>Login</button>
-        <a class="btn btn-gold" href="https://play.google.com/store/apps/details?id=com.fiapay.app" target="_blank" rel="noopener">Baixar grátis</a>
+        <button type="button" class="btn btn-quiet" data-login>Entrar</button>
+        <a class="btn btn-primary" href="https://play.google.com/store/apps/details?id=com.fiapay.app" target="_blank" rel="noopener">Baixar grátis</a>
       </div>
     </nav>
 
@@ -113,383 +102,210 @@
 
 <main id="conteudo">
 
-  <!-- HERO -->
+  <!-- CHAMADA PRINCIPAL -->
   <section class="hero" id="inicio">
-    <div class="hero-glow" aria-hidden="true"></div>
     <div class="wrap hero-in">
       <div class="hero-text">
-        <p class="pill pill-gold">Feito para o pequeno comércio brasileiro</p>
-        <h1>Seu negócio mais organizado. <span>Sua rotina muito mais simples.</span></h1>
-        <p class="lead">Controle suas vendas, clientes, fiados, pagamentos, estoque e muito mais em um só lugar. Tenha mais organização e controle do seu negócio com o FiaPay.</p>
+        <p class="eyebrow">Controle de fiado para o pequeno comércio</p>
+        <h1>O fiado do seu comércio, organizado no celular.</h1>
+        <p class="lead">Registre vendas a prazo, saiba quem deve e quanto, receba por PIX e feche o caixa do dia. Sem caderninho e sem planilha.</p>
         <div class="hero-cta">
-          <a class="btn btn-play" href="https://play.google.com/store/apps/details?id=com.fiapay.app" target="_blank" rel="noopener">
-            <svg class="i i-fill"><use href="#i-play"/></svg>
+          <a class="btn-play" href="https://play.google.com/store/apps/details?id=com.fiapay.app" target="_blank" rel="noopener">
+            <svg class="i i-fill" aria-hidden="true"><use href="#i-play"/></svg>
             <span><small>Disponível no</small>Google Play</span>
           </a>
-          <a class="btn btn-outline-light" href="#funcionalidades">Conhecer o aplicativo <svg class="i"><use href="#i-arrow"/></svg></a>
+          <a class="link-arrow" href="#funcionalidades">Ver como funciona <svg class="i" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
         </div>
-        <ul class="hero-proof">
-          <li><svg class="i"><use href="#i-check"/></svg>Grátis para começar</li>
-          <li><svg class="i"><use href="#i-check"/></svg>Sem cartão de crédito</li>
-          <li><svg class="i"><use href="#i-check"/></svg>Dados salvos na nuvem</li>
-        </ul>
+        <p class="hero-note">Grátis para começar. Sem cartão de crédito.</p>
       </div>
 
-      <div class="hero-visual">
-        <figure class="phone phone-lg">
-          <img src="/assets/telas/painel.jpg" width="600" height="1333" alt="Tela do FiaPay com o total a receber, valores que vencem em 7 dias e quantidade de devedores" fetchpriority="high" decoding="async">
-        </figure>
-        <div class="float-card fc-1" aria-hidden="true">
-          <span class="dot dot-green"><svg class="i"><use href="#i-check"/></svg></span>
-          <div><strong>Pagamento recebido</strong><small>PIX · R$ 25,00</small></div>
+      <figure class="hero-visual">
+        <div class="phone phone-hero">
+          <img src="/assets/telas/painel-720.webp" srcset="/assets/telas/painel-360.webp 360w, /assets/telas/painel-720.webp 720w" sizes="(max-width: 560px) 260px, 320px" width="720" height="1561" alt="Painel do FiaPay com o total a receber, o valor que vence em 7 dias e o número de devedores" fetchpriority="high" decoding="async">
         </div>
-        <div class="float-card fc-2" aria-hidden="true">
-          <span class="dot dot-wa"><svg class="i"><use href="#i-chat"/></svg></span>
-          <div><strong>Extrato enviado</strong><small>pelo WhatsApp</small></div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- PARA QUEM É -->
-  <section class="segments" aria-label="Para quem é o FiaPay">
-    <div class="wrap">
-      <p>Para quem vende a prazo, anota no caderninho ou recebe depois:</p>
-      <ul class="chips">
-        <li>Mercadinhos</li><li>Padarias</li><li>Lanchonetes</li><li>Bares e restaurantes</li>
-        <li>Lojas de roupa</li><li>Distribuidoras</li><li>Oficinas</li><li>Salões e barbearias</li>
-        <li>Revendedoras</li><li>Prestadores de serviço</li>
-      </ul>
+      </figure>
     </div>
   </section>
 
   <!-- FUNCIONALIDADES -->
-  <section class="section" id="funcionalidades">
+  <section class="features" id="funcionalidades" aria-labelledby="func-title">
     <div class="wrap">
       <header class="sec-head">
-        <p class="pill">Funcionalidades</p>
-        <h2>Tudo o que o seu negócio precisa, <span>em um só aplicativo</span></h2>
-        <p>Do cadastro do cliente ao recebimento do último centavo: o FiaPay acompanha cada etapa da sua rotina.</p>
+        <h2 id="func-title">Tudo o que acontece no balcão, registrado no app</h2>
+        <p>Telas do aplicativo, com dados de exemplo.</p>
       </header>
 
-      <div class="feature-grid">
-        <article class="feature reveal">
-          <div class="ficon"><svg class="i"><use href="#i-users"/></svg></div>
-          <h3>Clientes e fiados</h3>
-          <p>Cadastre clientes, registre vendas a prazo com vencimento, entrada e parcelas, e saiba na hora quem está devendo.</p>
-        </article>
-        <article class="feature reveal">
-          <div class="ficon"><svg class="i"><use href="#i-card"/></svg></div>
-          <h3>Vendas e pagamentos</h3>
-          <p>Receba em PIX, dinheiro, cartão ou transferência, total ou parcial. O saldo do cliente se atualiza sozinho.</p>
-        </article>
-        <article class="feature reveal">
-          <div class="ficon"><svg class="i"><use href="#i-box"/></svg></div>
-          <h3>Produtos e estoque</h3>
-          <p>Cadastre produtos com preço e quantidade, acompanhe o estoque baixo e use os itens direto na venda.</p>
-        </article>
-        <article class="feature reveal">
-          <div class="ficon"><svg class="i"><use href="#i-register"/></svg></div>
-          <h3>Controle de caixa</h3>
-          <p>Vendas à vista separadas dos fiados, com total por forma de pagamento e fechamento do dia, semana ou mês.</p>
-        </article>
-        <article class="feature reveal">
-          <div class="ficon"><svg class="i"><use href="#i-chart"/></svg></div>
-          <h3>Relatórios financeiros</h3>
-          <p>Total a receber, melhores pagadores, produtos mais vendidos, despesas e resumo do negócio em PDF ou planilha.</p>
-        </article>
-        <article class="feature reveal">
-          <div class="ficon"><svg class="i"><use href="#i-clipboard"/></svg></div>
-          <h3>Encomendas</h3>
-          <p>Anote os pedidos dos clientes com o que foi pedido e a data de entrega, e acompanhe cada um até entregar.</p>
-        </article>
-        <article class="feature reveal">
-          <div class="ficon"><svg class="i"><use href="#i-store"/></svg></div>
-          <h3>Catálogo online <span class="tag-premium">Premium</span></h3>
-          <p>Uma vitrine com seus produtos e um link para compartilhar. O cliente monta o pedido e ele chega no app.</p>
-        </article>
-        <article class="feature reveal">
-          <div class="ficon"><svg class="i"><use href="#i-chat"/></svg></div>
-          <h3>Tudo pelo WhatsApp</h3>
-          <p>Envie extratos, comprovantes e lembretes de cobrança com um toque, com mensagem educada e sem constrangimento.</p>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <!-- O APP POR DENTRO -->
-  <section class="section section-soft" aria-labelledby="por-dentro">
-    <div class="wrap">
-      <header class="sec-head">
-        <p class="pill">O app por dentro</p>
-        <h2 id="por-dentro">Telas reais, <span>feitas para o dia a dia do balcão</span></h2>
-        <p>Botões grandes, informações claras e tudo a poucos toques. Veja como o FiaPay funciona na prática.</p>
-      </header>
-
-      <div class="show reveal">
-        <div class="show-text">
-          <p class="kicker">Clientes e vendas a prazo</p>
-          <h3>Registre uma venda em segundos e saiba quem merece crédito</h3>
-          <p>Escolha o cliente, os produtos e o vencimento. O FiaPay classifica cada cliente pelo histórico de pagamento: excelente, bom, regular ou atenção.</p>
+      <article class="feature reveal">
+        <div class="feature-text">
+          <p class="kicker">Clientes e dívidas</p>
+          <h3>Saiba quem deve, quanto e desde quando</h3>
+          <p>A lista de devedores mostra o valor de cada conta, o vencimento e os dias de atraso. No perfil do cliente fica o histórico completo, com o que está em aberto e o que já foi pago.</p>
           <ul class="ticks">
-            <li>Entrada, parcelas e juros por atraso</li>
-            <li>Busca rápida de clientes</li>
-            <li>Classificação automática de quem paga em dia</li>
+            <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>Filtro por em atraso e no prazo</li>
+            <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>Classificação de quem paga em dia</li>
+            <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>Cobrança pelo WhatsApp, com registro de quando foi feita</li>
           </ul>
         </div>
-        <div class="show-media duo">
-          <figure class="phone"><img src="/assets/telas/nova-venda.jpg" width="600" height="1331" alt="Tela de nova venda a prazo com cliente, produtos e valor" loading="lazy" decoding="async"></figure>
-          <figure class="phone"><img src="/assets/telas/clientes.jpg" width="600" height="1331" alt="Lista de clientes com a classificação Excelente e Bom" loading="lazy" decoding="async"></figure>
+        <div class="feature-media duo">
+          <div class="phone"><img src="/assets/telas/devedores-720.webp" srcset="/assets/telas/devedores-360.webp 360w, /assets/telas/devedores-720.webp 720w" sizes="(max-width: 560px) 44vw, 240px" width="720" height="1561" alt="Tela Clientes com Débito com o valor, o vencimento e os dias de atraso de cada cliente" loading="lazy" decoding="async"></div>
+          <div class="phone"><img src="/assets/telas/cliente-720.webp" srcset="/assets/telas/cliente-360.webp 360w, /assets/telas/cliente-720.webp 720w" sizes="(max-width: 560px) 44vw, 240px" width="720" height="1561" alt="Perfil de cliente com saldo em aberto, ações rápidas e histórico de compras" loading="lazy" decoding="async"></div>
         </div>
-      </div>
+      </article>
 
-      <div class="show show-rev reveal">
-        <div class="show-text">
-          <p class="kicker">Pagamentos e cobrança</p>
-          <h3>Saiba exatamente quem te deve, sem planilhas</h3>
-          <p>Veja os clientes com débito em aberto ou em atraso, o valor de cada conta e registre o pagamento na forma que o cliente escolher.</p>
+      <article class="feature feature-rev reveal">
+        <div class="feature-text">
+          <p class="kicker">Vendas e recebimentos</p>
+          <h3>Cada venda com a conta fechada</h3>
+          <p>Registre a venda com entrada, parcelas e vencimento. Quando o cliente pagar, dê baixa no total ou em parte: o saldo se atualiza na hora.</p>
           <ul class="ticks">
-            <li>PIX, dinheiro, crédito, débito ou transferência</li>
-            <li>Pagamento parcial com saldo atualizado</li>
-            <li>Aviso diário de vencimentos</li>
+            <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>PIX, dinheiro, cartão ou transferência</li>
+            <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>Juros por atraso calculados pelo app</li>
+            <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>Comprovante pronto para enviar</li>
           </ul>
         </div>
-        <div class="show-media duo">
-          <figure class="phone"><img src="/assets/telas/clientes-com-debito.jpg" width="600" height="1331" alt="Tela de clientes com débito em aberto e em atraso" loading="lazy" decoding="async"></figure>
-          <figure class="phone"><img src="/assets/telas/registrar-pagamento.jpg" width="600" height="1331" alt="Tela de registrar pagamento com as formas PIX, dinheiro, cartão e transferência" loading="lazy" decoding="async"></figure>
+        <div class="feature-media">
+          <div class="phone phone-dim"><img src="/assets/telas/venda-720.webp" srcset="/assets/telas/venda-360.webp 360w, /assets/telas/venda-720.webp 720w" sizes="(max-width: 560px) 60vw, 280px" width="720" height="1561" alt="Detalhe de uma venda a prazo com valor, saldo em aberto, vencimento e o botão Registrar Pagamento" loading="lazy" decoding="async"></div>
         </div>
-      </div>
+      </article>
 
-      <div class="show reveal">
-        <div class="show-text">
-          <p class="kicker">Caixa e relatórios</p>
-          <h3>Feche o caixa e entenda os números do seu negócio</h3>
-          <p>Acompanhe as vendas à vista por período e forma de pagamento, descubra seus melhores pagadores e os produtos que mais saem.</p>
+      <article class="feature reveal">
+        <div class="feature-text">
+          <p class="kicker">Guias e extratos</p>
+          <h3>Cobrança clara, sem constrangimento</h3>
+          <p>Gere uma guia de pagamento em PDF com o valor em aberto, as compras e o QR Code PIX do seu negócio. O extrato do cliente vai pelo WhatsApp com compras, pagamentos e saldo.</p>
           <ul class="ticks">
-            <li>Total do dia, do mês ou de qualquer período</li>
-            <li>Ranking de pagadores e de produtos</li>
-            <li>Exportação em PDF</li>
+            <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>Guia com QR Code PIX e chave</li>
+            <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>Extrato desde a última quitação ou completo</li>
+            <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>Sua logo nos documentos (Premium)</li>
           </ul>
         </div>
-        <div class="show-media duo">
-          <figure class="phone"><img src="/assets/telas/caixa.jpg" width="600" height="1331" alt="Tela de caixa com total de vendas por forma de pagamento" loading="lazy" decoding="async"></figure>
-          <figure class="phone"><img src="/assets/telas/relatorios.jpg" width="600" height="1331" alt="Tela de relatórios com melhores pagadores e produtos mais vendidos" loading="lazy" decoding="async"></figure>
+        <div class="feature-media">
+          <figure class="paper"><img src="/assets/telas/guia-1100.webp" srcset="/assets/telas/guia-640.webp 640w, /assets/telas/guia-1100.webp 1100w" sizes="(max-width: 560px) 92vw, 520px" width="1100" height="974" alt="Guia de pagamento em PDF com vencimento, valor, compras em aberto e o bloco Pague com PIX com QR Code" loading="lazy" decoding="async"></figure>
         </div>
-      </div>
+      </article>
 
-      <div class="show show-rev reveal">
-        <div class="show-text">
-          <p class="kicker">Estoque e despesas</p>
-          <h3>Produtos e gastos do negócio sob controle</h3>
-          <p>Saiba o que está acabando, quanto vale o seu estoque e quais contas do negócio já foram pagas ou ainda estão pendentes.</p>
+      <article class="feature feature-rev reveal">
+        <div class="feature-text">
+          <p class="kicker">Caixa e estoque</p>
+          <h3>Vendas à vista separadas do fiado</h3>
+          <p>O caixa soma as vendas do dia por forma de pagamento. No estoque você vê o que está acabando, o que zerou e quanto vale o que está na prateleira.</p>
           <ul class="ticks">
-            <li>Alerta de estoque baixo e zerado</li>
-            <li>Despesas fixas que se repetem todo mês</li>
-            <li>Total pago e pendente no mês</li>
+            <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>Total do dia, do mês ou de qualquer data</li>
+            <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>Aviso de estoque baixo e sem estoque</li>
+            <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>Relatórios em PDF</li>
           </ul>
         </div>
-        <div class="show-media duo">
-          <figure class="phone"><img src="/assets/telas/estoque.jpg" width="600" height="1331" alt="Tela de estoque com quantidade, preço e total de cada produto" loading="lazy" decoding="async"></figure>
-          <figure class="phone"><img src="/assets/telas/despesas.jpg" width="600" height="1331" alt="Tela de despesas do mês com valores pagos e pendentes" loading="lazy" decoding="async"></figure>
+        <div class="feature-media duo">
+          <div class="phone"><img src="/assets/telas/caixa-720.webp" srcset="/assets/telas/caixa-360.webp 360w, /assets/telas/caixa-720.webp 720w" sizes="(max-width: 560px) 44vw, 240px" width="720" height="1561" alt="Caixa com o total do dia, as vendas à vista e a forma de pagamento de cada uma" loading="lazy" decoding="async"></div>
+          <div class="phone"><img src="/assets/telas/estoque-720.webp" srcset="/assets/telas/estoque-360.webp 360w, /assets/telas/estoque-720.webp 720w" sizes="(max-width: 560px) 44vw, 240px" width="720" height="1561" alt="Estoque com quantidade, preço e total de cada produto, destacando estoque baixo e zerado" loading="lazy" decoding="async"></div>
         </div>
-      </div>
-    </div>
-  </section>
+      </article>
 
-  <!-- DOCUMENTOS -->
-  <section class="section section-dark" id="documentos" aria-labelledby="docs-title">
-    <div class="wrap">
-      <header class="sec-head sec-head-light">
-        <p class="pill pill-gold">Documentação e acompanhamento financeiro</p>
-        <h2 id="docs-title">Registre, organize, consulte e <span>documente cada movimentação</span></h2>
-        <p>Cada venda e cada pagamento ficam guardados. Quando precisar, você gera o documento certo e compartilha com o cliente.</p>
-      </header>
+      <article class="feature reveal">
+        <div class="feature-text">
+          <p class="kicker">Encomendas</p>
+          <h3>Pedidos com data de entrega, do preparo ao balcão</h3>
+          <p>Anote o que o cliente pediu e para quando. Acompanhe o que está a fazer, pronto e entregue, e transforme a encomenda em venda quando entregar.</p>
+          <ul class="ticks">
+            <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>Destaque para o que entrega hoje</li>
+            <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>Lista de compras somada das encomendas</li>
+            <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>Aviso ao cliente pelo WhatsApp</li>
+          </ul>
+        </div>
+        <div class="feature-media">
+          <div class="phone"><img src="/assets/telas/encomendas-720.webp" srcset="/assets/telas/encomendas-360.webp 360w, /assets/telas/encomendas-720.webp 720w" sizes="(max-width: 560px) 60vw, 280px" width="720" height="1561" alt="Encomendas a fazer com cliente, itens, valor e data de entrega" loading="lazy" decoding="async"></div>
+        </div>
+      </article>
 
-      <div class="doc-grid">
-        <article class="doc reveal">
-          <div class="doc-visual">
-            <svg class="paper" viewBox="0 0 260 300" role="img" aria-label="Ilustração de uma guia de pagamento em PDF com valor, vencimento e QR Code PIX">
-              <rect x="10" y="8" width="240" height="284" rx="14" fill="#fff"/>
-              <rect x="10" y="8" width="240" height="54" rx="14" fill="#2D0C57"/>
-              <rect x="10" y="40" width="240" height="22" fill="#2D0C57"/>
-              <text x="28" y="34" fill="#fff" font-size="13" font-weight="700" font-family="system-ui, sans-serif">GUIA DE PAGAMENTO</text>
-              <text x="28" y="52" fill="#FBBF24" font-size="10" font-family="system-ui, sans-serif">Mercadinho do Bairro</text>
-              <text x="28" y="88" fill="#6B6580" font-size="9" font-family="system-ui, sans-serif">CLIENTE</text>
-              <text x="28" y="102" fill="#1E1433" font-size="12" font-weight="600" font-family="system-ui, sans-serif">Lucas Andrade</text>
-              <text x="150" y="88" fill="#6B6580" font-size="9" font-family="system-ui, sans-serif">VENCIMENTO</text>
-              <text x="150" y="102" fill="#1E1433" font-size="12" font-weight="600" font-family="system-ui, sans-serif">10/01/2027</text>
-              <line x1="28" y1="118" x2="232" y2="118" stroke="#ECE7F6" stroke-width="2" stroke-dasharray="5 4"/>
-              <text x="28" y="140" fill="#6B6580" font-size="9" font-family="system-ui, sans-serif">VALOR A PAGAR</text>
-              <text x="28" y="166" fill="#2D0C57" font-size="24" font-weight="800" font-family="system-ui, sans-serif">R$ 237,50</text>
-              <rect x="28" y="186" width="120" height="7" rx="3.5" fill="#ECE7F6"/>
-              <rect x="28" y="201" width="96" height="7" rx="3.5" fill="#ECE7F6"/>
-              <rect x="28" y="216" width="108" height="7" rx="3.5" fill="#ECE7F6"/>
-              <g transform="translate(164 182)">
-                <rect width="70" height="70" rx="6" fill="#F4F0FC"/>
-                <path fill="#2D0C57" d="M8 8h18v18H8zM44 8h18v18H44zM8 44h18v18H8z"/>
-                <path fill="#F4F0FC" d="M12 12h10v10H12zM48 12h10v10H48zM12 48h10v10H12z"/>
-                <path fill="#2D0C57" d="M15 15h4v4h-4zM51 15h4v4h-4zM15 51h4v4h-4zM31 8h5v5h-5zM31 18h5v9h-5zM38 31h5v5h-5zM31 31h5v5h-5zM48 31h5v5h-5zM57 36h5v5h-5zM44 44h5v5h-5zM53 48h9v5h-9zM31 44h5v9h-5zM38 53h9v5h-9zM53 57h5v5h-5zM8 31h9v5H8zM20 36h6v5h-6z"/>
-              </g>
-              <text x="199" y="266" text-anchor="middle" fill="#6B6580" font-size="9" font-family="system-ui, sans-serif">PIX</text>
-              <rect x="28" y="248" width="120" height="26" rx="13" fill="#FBBF24"/>
-              <text x="88" y="265" text-anchor="middle" fill="#2D0C57" font-size="10" font-weight="700" font-family="system-ui, sans-serif">Pronto para enviar</text>
-            </svg>
-          </div>
-          <div class="doc-body">
-            <span class="doc-icon"><svg class="i"><use href="#i-file"/></svg></span>
-            <h3>Guias em PDF</h3>
-            <p>Gere uma guia de pagamento com o valor em aberto, o vencimento e o QR Code PIX do seu negócio, pronta para compartilhar ou imprimir.</p>
-          </div>
-        </article>
-
-        <article class="doc reveal">
-          <div class="doc-visual doc-visual-phone">
-            <figure class="phone phone-crop"><img src="/assets/telas/transacoes.jpg" width="600" height="1331" alt="Histórico de transações com vendas e pagamentos por data" loading="lazy" decoding="async"></figure>
-          </div>
-          <div class="doc-body">
-            <span class="doc-icon"><svg class="i"><use href="#i-history"/></svg></span>
-            <h3>Histórico de movimentações</h3>
-            <p>Todas as vendas, pagamentos e movimentações em ordem de data, com filtros por período. Consulte qualquer lançamento quando precisar.</p>
-          </div>
-        </article>
-
-        <article class="doc reveal">
-          <div class="doc-visual doc-visual-phone">
-            <figure class="phone phone-crop"><img src="/assets/telas/extrato-whatsapp.jpg" width="600" height="1331" alt="Extrato do cliente em PDF enviado em uma conversa do WhatsApp" loading="lazy" decoding="async"></figure>
-          </div>
-          <div class="doc-body">
-            <span class="doc-icon"><svg class="i"><use href="#i-chat"/></svg></span>
-            <h3>Extrato do cliente</h3>
-            <p>Gere o extrato individual de cada cliente com compras, pagamentos e saldo em aberto, e envie pelo WhatsApp em poucos toques.</p>
-          </div>
-        </article>
-
-        <article class="doc reveal">
-          <div class="doc-visual">
-            <svg class="paper" viewBox="0 0 260 300" role="img" aria-label="Ilustração de um comprovante de pagamento com o selo Pago">
-              <path d="M30 10h200v270l-20-12-20 12-20-12-20 12-20-12-20 12-20-12-20 12-20-12-20 12z" fill="#fff"/>
-              <circle cx="130" cy="58" r="24" fill="#DCFCE7"/>
-              <path d="M119 58l8 8 15-16" fill="none" stroke="#16A34A" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
-              <text x="130" y="104" text-anchor="middle" fill="#1E1433" font-size="13" font-weight="700" font-family="system-ui, sans-serif">Comprovante de pagamento</text>
-              <text x="130" y="138" text-anchor="middle" fill="#2D0C57" font-size="24" font-weight="800" font-family="system-ui, sans-serif">R$ 50,00</text>
-              <line x1="52" y1="156" x2="208" y2="156" stroke="#ECE7F6" stroke-width="2" stroke-dasharray="5 4"/>
-              <text x="52" y="178" fill="#6B6580" font-size="10" font-family="system-ui, sans-serif">Cliente</text>
-              <text x="208" y="178" text-anchor="end" fill="#1E1433" font-size="10" font-weight="600" font-family="system-ui, sans-serif">Maria Silva</text>
-              <text x="52" y="198" fill="#6B6580" font-size="10" font-family="system-ui, sans-serif">Forma</text>
-              <text x="208" y="198" text-anchor="end" fill="#1E1433" font-size="10" font-weight="600" font-family="system-ui, sans-serif">PIX</text>
-              <text x="52" y="218" fill="#6B6580" font-size="10" font-family="system-ui, sans-serif">Saldo restante</text>
-              <text x="208" y="218" text-anchor="end" fill="#16A34A" font-size="10" font-weight="700" font-family="system-ui, sans-serif">R$ 0,00</text>
-              <rect x="95" y="234" width="70" height="22" rx="11" fill="#DCFCE7"/>
-              <text x="130" y="249" text-anchor="middle" fill="#16A34A" font-size="10" font-weight="800" font-family="system-ui, sans-serif">PAGO</text>
-            </svg>
-          </div>
-          <div class="doc-body">
-            <span class="doc-icon"><svg class="i"><use href="#i-receipt"/></svg></span>
-            <h3>Documentos e comprovantes</h3>
-            <p>Comprovantes de pagamento, termos assinados e documentos de cada cliente guardados juntos, fáceis de encontrar e conferir.</p>
-          </div>
-        </article>
-      </div>
+      <article class="feature feature-rev reveal">
+        <div class="feature-text">
+          <p class="kicker">Relatórios</p>
+          <h3>Os números do mês numa tela só</h3>
+          <p>O Resumo do Negócio junta vendas, recebimentos e despesas e mostra o saldo do período. Os relatórios separam o que está em dia do que está atrasado.</p>
+          <ul class="ticks">
+            <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>Entrou, saiu e saldo do período</li>
+            <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>Total a receber e inadimplência</li>
+            <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>Exportação em PDF e planilha</li>
+          </ul>
+          <p class="feature-note">Relatórios avançados fazem parte do Premium, com 30 dias grátis para testar.</p>
+        </div>
+        <div class="feature-media duo">
+          <div class="phone"><img src="/assets/telas/resumo-720.webp" srcset="/assets/telas/resumo-360.webp 360w, /assets/telas/resumo-720.webp 720w" sizes="(max-width: 560px) 44vw, 240px" width="720" height="1561" alt="Resumo do Negócio com o saldo do mês, o que entrou, o que saiu, vendas, recebimentos e despesas" loading="lazy" decoding="async"></div>
+          <div class="phone"><img src="/assets/telas/relatorios-720.webp" srcset="/assets/telas/relatorios-360.webp 360w, /assets/telas/relatorios-720.webp 720w" sizes="(max-width: 560px) 44vw, 240px" width="720" height="1561" alt="Relatórios com total a receber, total recebido e gráfico de valores em dia e atrasados" loading="lazy" decoding="async"></div>
+        </div>
+      </article>
     </div>
   </section>
 
   <!-- BENEFÍCIOS -->
-  <section class="section" id="beneficios">
+  <section class="benefits" aria-labelledby="ben-title">
     <div class="wrap">
-      <header class="sec-head">
-        <p class="pill">Benefícios</p>
-        <h2>Menos papel, menos esquecimento, <span>mais dinheiro no caixa</span></h2>
-        <p>O FiaPay substitui o caderninho e as anotações soltas por informações organizadas, sempre à mão.</p>
-      </header>
-
-      <div class="compare reveal">
-        <div class="compare-col compare-old">
-          <h3>Com o caderninho</h3>
-          <ul>
-            <li><svg class="i"><use href="#i-x"/></svg>Anotações que se perdem, rasgam ou ficam ilegíveis</li>
-            <li><svg class="i"><use href="#i-x"/></svg>Contas feitas na mão, com risco de erro</li>
-            <li><svg class="i"><use href="#i-x"/></svg>Vencimentos esquecidos e cobranças atrasadas</li>
-            <li><svg class="i"><use href="#i-x"/></svg>Discussão com o cliente sobre quanto ele deve</li>
-          </ul>
-        </div>
-        <div class="compare-col compare-new">
-          <h3>Com o FiaPay</h3>
-          <ul>
-            <li><svg class="i"><use href="#i-check"/></svg>Tudo salvo na nuvem, no celular que você já usa</li>
-            <li><svg class="i"><use href="#i-check"/></svg>Saldo, juros e parcelas calculados automaticamente</li>
-            <li><svg class="i"><use href="#i-check"/></svg>Aviso dos vencimentos todos os dias</li>
-            <li><svg class="i"><use href="#i-check"/></svg>Extrato claro para o cliente conferir</li>
-          </ul>
-        </div>
-      </div>
-
-      <div class="benefit-grid">
-        <div class="benefit reveal">
-          <svg class="i"><use href="#i-bell"/></svg>
-          <h3>Rotina mais leve</h3>
-          <p>Um resumo diário mostra quem vence e quem está em atraso. Você cobra na hora certa, sem precisar lembrar de tudo.</p>
-        </div>
-        <div class="benefit reveal">
-          <svg class="i"><use href="#i-chart"/></svg>
-          <h3>Decisões com números</h3>
-          <p>Saiba quanto tem a receber, quanto vendeu e quanto gastou, e decida com segurança para quem vender a prazo.</p>
-        </div>
-        <div class="benefit reveal">
-          <svg class="i"><use href="#i-team"/></svg>
-          <h3>Equipe no mesmo app</h3>
-          <p>No Premium, até 3 colaboradores registram vendas e pagamentos, e cada lançamento mostra quem fez.</p>
-        </div>
-        <div class="benefit reveal">
-          <svg class="i"><use href="#i-shield"/></svg>
-          <h3>Seus dados protegidos</h3>
-          <p>Entrada com sua conta Google, bloqueio por biometria, conexão criptografada e dados separados por conta.</p>
-        </div>
-      </div>
+      <h2 id="ben-title" class="sr-only">Por que usar o FiaPay</h2>
+      <ul class="benefit-list">
+        <li class="reveal">
+          <svg class="i" aria-hidden="true"><use href="#i-cloud"/></svg>
+          <h3>Nada se perde</h3>
+          <p>Os dados ficam na nuvem. Trocou de celular, é só entrar com a mesma conta Google.</p>
+        </li>
+        <li class="reveal">
+          <svg class="i" aria-hidden="true"><use href="#i-message-circle"/></svg>
+          <h3>Seu cliente não instala nada</h3>
+          <p>Extratos, guias e comprovantes chegam pelo WhatsApp, em mensagem ou PDF.</p>
+        </li>
+        <li class="reveal">
+          <svg class="i" aria-hidden="true"><use href="#i-users"/></svg>
+          <h3>Equipe no mesmo negócio</h3>
+          <p>No Premium, até 3 colaboradores. Cada lançamento mostra quem fez.</p>
+        </li>
+        <li class="reveal">
+          <svg class="i" aria-hidden="true"><use href="#i-shield-check"/></svg>
+          <h3>Dados protegidos</h3>
+          <p>Entrada com a conta Google, bloqueio por biometria e conexão criptografada.</p>
+        </li>
+      </ul>
     </div>
   </section>
 
   <!-- PLANOS -->
-  <section class="section section-soft" id="planos">
+  <section class="plans-sec" id="planos" aria-labelledby="planos-title">
     <div class="wrap">
       <header class="sec-head">
-        <p class="pill">Planos</p>
-        <h2>Comece grátis e <span>assine só se precisar de mais</span></h2>
-        <p>O plano Grátis já organiza o seu negócio. O Premium libera tudo, sem limites e sem anúncios.</p>
+        <h2 id="planos-title">Comece grátis. Assine quando precisar de mais.</h2>
+        <p>O Premium é cobrado pela Google Play e pode ser cancelado quando quiser, sem multa.</p>
       </header>
 
       <div class="plans">
         <article class="plan reveal">
           <h3>Grátis</h3>
-          <p class="plan-price">R$ 0 <small>para sempre</small></p>
-          <p class="plan-desc">Para começar a organizar o negócio e largar o caderninho.</p>
+          <p class="plan-price">R$ 0</p>
+          <p class="plan-desc">Para largar o caderninho.</p>
           <ul class="ticks">
-            <li>Vendas a prazo, pagamentos e caixa</li>
-            <li>Até 10 clientes e 10 produtos</li>
-            <li>Até 20 vendas à vista por mês</li>
-            <li>Extratos e comprovantes (5 por mês cada)</li>
-            <li>Relatórios em PDF com limite mensal</li>
-            <li>Relatórios avançados grátis por 30 dias</li>
+            <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>Vendas a prazo, pagamentos e caixa</li>
+            <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>Até 10 clientes e 10 produtos</li>
+            <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>Até 20 vendas à vista por mês</li>
+            <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>Extratos e comprovantes (5 por mês cada)</li>
+            <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>Relatórios em PDF com limite mensal</li>
+            <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>Relatórios avançados grátis por 30 dias</li>
           </ul>
           <p class="plan-note">Exibe anúncios.</p>
           <a class="btn btn-outline" href="https://play.google.com/store/apps/details?id=com.fiapay.app" target="_blank" rel="noopener">Baixar grátis</a>
         </article>
 
         <article class="plan plan-premium reveal">
-          <p class="plan-flag">Mais completo</p>
           <h3>Premium</h3>
-          <p class="plan-price">Assinatura mensal <small>pela Google Play</small></p>
-          <p class="plan-desc">Para quem quer o negócio inteiro no app, sem limites.</p>
+          <p class="plan-price">Assinatura mensal</p>
+          <p class="plan-desc">Para ter o negócio inteiro no app, sem limites.</p>
           <ul class="ticks">
-            <li>Clientes, produtos e vendas ilimitados</li>
-            <li>Extratos, comprovantes e relatórios ilimitados</li>
-            <li>Catálogo online com pedidos pelo link</li>
-            <li>Até 3 colaboradores</li>
-            <li>Sua logo nos PDFs e foto nos produtos</li>
-            <li>Mensagem de cobrança personalizada</li>
-            <li>Sem anúncios e suporte prioritário</li>
+            <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>Clientes, produtos e vendas ilimitados</li>
+            <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>Extratos, comprovantes e relatórios ilimitados</li>
+            <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>Catálogo online com pedidos pelo link</li>
+            <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>Até 3 colaboradores</li>
+            <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>Sua logo nos PDFs e foto nos produtos</li>
+            <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>Mensagem de cobrança personalizada</li>
+            <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>Sem anúncios e suporte prioritário</li>
           </ul>
-          <p class="plan-note">O valor aparece no app antes de você confirmar. Cancele quando quiser, sem multa.</p>
-          <a class="btn btn-gold" href="https://play.google.com/store/apps/details?id=com.fiapay.app" target="_blank" rel="noopener">Começar pelo app</a>
+          <p class="plan-note">O valor aparece no app antes de você confirmar.</p>
+          <a class="btn btn-primary" href="https://play.google.com/store/apps/details?id=com.fiapay.app" target="_blank" rel="noopener">Começar pelo app</a>
         </article>
       </div>
       <p class="plans-foot">A assinatura é cobrada e gerenciada pela Google Play. O FiaPay não recebe nem guarda os dados do seu cartão.</p>
@@ -497,105 +313,81 @@
   </section>
 
   <!-- DÚVIDAS -->
-  <section class="section" id="duvidas" aria-labelledby="faq-title">
+  <section class="faq-sec" id="duvidas" aria-labelledby="faq-title">
     <div class="wrap wrap-narrow">
       <header class="sec-head">
-        <p class="pill">Dúvidas frequentes</p>
-        <h2 id="faq-title">Perguntas que <span>todo comerciante faz</span></h2>
+        <h2 id="faq-title">Dúvidas frequentes</h2>
       </header>
 
       <div class="faq">
         <details>
-          <summary>O FiaPay é grátis?</summary>
-          <p>Sim. Você baixa e usa o plano Grátis sem pagar nada e sem cadastrar cartão. Ele tem limites mensais em alguns recursos. Se o seu negócio crescer, pode assinar o Premium para tirar os limites.</p>
+          <summary>O FiaPay é grátis?<svg class="i" aria-hidden="true"><use href="#i-chevron-down"/></svg></summary>
+          <p>Sim. O plano Grátis não pede cartão e tem limites mensais em alguns recursos. O Premium tira os limites.</p>
         </details>
         <details>
-          <summary>Como funciona a assinatura Premium?</summary>
-          <p>A assinatura é mensal e feita dentro do aplicativo, pela Google Play. O valor aparece na tela antes de você confirmar, e o pagamento usa a forma cadastrada na sua conta Google.</p>
+          <summary>Como assino e como cancelo o Premium?<svg class="i" aria-hidden="true"><use href="#i-chevron-down"/></svg></summary>
+          <p>A assinatura é mensal e feita dentro do app, pela Google Play. Para cancelar, vá em Pagamentos e assinaturas na Google Play. Você continua com o Premium até o fim do período pago.</p>
         </details>
         <details>
-          <summary>Como cancelo a assinatura?</summary>
-          <p>Pela própria Google Play, em Pagamentos e assinaturas, quando quiser e sem multa. Você continua com o Premium até o fim do período já pago.</p>
+          <summary>Meus clientes precisam instalar o aplicativo?<svg class="i" aria-hidden="true"><use href="#i-chevron-down"/></svg></summary>
+          <p>Não. Só você usa o app. Seus clientes recebem extratos, guias e comprovantes pelo WhatsApp.</p>
         </details>
         <details>
-          <summary>Meus clientes precisam instalar o aplicativo?</summary>
-          <p>Não. Só você usa o app. Seus clientes recebem extratos, comprovantes e lembretes pelo WhatsApp, em mensagem ou PDF.</p>
+          <summary>Se eu trocar ou perder o celular, perco meus dados?<svg class="i" aria-hidden="true"><use href="#i-chevron-down"/></svg></summary>
+          <p>Não. Os dados ficam na nuvem, ligados à sua conta. Instale o FiaPay no celular novo e entre com a mesma conta Google.</p>
         </details>
         <details>
-          <summary>Se eu trocar ou perder o celular, perco meus dados?</summary>
-          <p>Não. Os dados ficam salvos na nuvem, ligados à sua conta. Basta instalar o FiaPay no celular novo e entrar com a mesma conta Google.</p>
+          <summary>Meus dados estão seguros?<svg class="i" aria-hidden="true"><use href="#i-chevron-down"/></svg></summary>
+          <p>A conexão é criptografada, cada conta só enxerga os próprios dados e o app pode ser bloqueado com biometria. Veja a <a href="/privacy-policy">Política de Privacidade</a>.</p>
         </details>
         <details>
-          <summary>Meus dados e os dos meus clientes estão seguros?</summary>
-          <p>Sim. A conexão é criptografada, cada conta só enxerga os próprios dados e o app pode ser bloqueado com biometria. Tratamos as informações conforme a LGPD, como explica a nossa <a href="/privacy-policy">Política de Privacidade</a>.</p>
-        </details>
-        <details>
-          <summary>Posso usar com funcionários?</summary>
-          <p>Sim, no Premium. Você convida até 3 colaboradores, que registram vendas e pagamentos no mesmo negócio, e cada lançamento mostra quem fez.</p>
-        </details>
-        <details>
-          <summary>Quais formas de pagamento posso registrar?</summary>
-          <p>PIX, dinheiro, cartão de crédito, cartão de débito e transferência. Os pagamentos podem ser totais ou parciais, e o saldo do cliente é atualizado na hora.</p>
-        </details>
-        <details>
-          <summary>Funciona no iPhone ou no computador?</summary>
-          <p>Hoje o FiaPay está disponível para celulares Android, na Google Play. O acesso pelo computador está em desenvolvimento e será anunciado aqui quando estiver pronto.</p>
+          <summary>Funciona no iPhone ou no computador?<svg class="i" aria-hidden="true"><use href="#i-chevron-down"/></svg></summary>
+          <p>Hoje o FiaPay está disponível para Android, na Google Play. O acesso pelo computador está em desenvolvimento.</p>
         </details>
       </div>
     </div>
   </section>
 
-  <!-- CHAMADA FINAL + CONTATO -->
-  <section class="cta-final" id="contato">
+  <!-- CHAMADA FINAL E CONTATO -->
+  <section class="cta-final" id="contato" aria-labelledby="cta-title">
     <div class="wrap cta-in">
-      <div class="cta-text">
-        <h2>Organize o seu negócio <span>a partir de hoje</span></h2>
-        <p>Baixe o FiaPay, cadastre seus clientes e registre a primeira venda em poucos minutos.</p>
-        <a class="btn btn-play" href="https://play.google.com/store/apps/details?id=com.fiapay.app" target="_blank" rel="noopener">
-          <svg class="i i-fill"><use href="#i-play"/></svg>
+      <div>
+        <h2 id="cta-title">Troque o caderninho pelo FiaPay hoje.</h2>
+        <p>Cadastre seus clientes e registre a primeira venda em poucos minutos.</p>
+      </div>
+      <div class="cta-actions">
+        <a class="btn-play btn-play-light" href="https://play.google.com/store/apps/details?id=com.fiapay.app" target="_blank" rel="noopener">
+          <svg class="i i-fill" aria-hidden="true"><use href="#i-play"/></svg>
           <span><small>Disponível no</small>Google Play</span>
         </a>
-      </div>
-      <div class="contact-card">
-        <h3>Fale com a gente</h3>
-        <p>Dúvidas, sugestões ou ajuda com o aplicativo:</p>
-        <a class="contact-line" href="mailto:olitech298@gmail.com">
-          <svg class="i"><use href="#i-mail"/></svg>olitech298@gmail.com
-        </a>
-        <p class="contact-small">Usuários Premium têm atendimento prioritário.</p>
+        <a class="contact-line" href="mailto:olitech298@gmail.com"><svg class="i" aria-hidden="true"><use href="#i-mail"/></svg>olitech298@gmail.com</a>
       </div>
     </div>
   </section>
 
 </main>
 
-<!-- RODAPÉ -->
 <footer class="footer">
   <div class="wrap footer-in">
     <div class="footer-brand">
       <a class="brand" href="#inicio" aria-label="FiaPay, voltar ao início">
-        <img src="/assets/img/logo-64.png" width="36" height="36" alt="">
+        <img src="/assets/img/logo-64.png" width="32" height="32" alt="">
         <span>Fia<b>Pay</b></span>
       </a>
-      <p>Gestão simples para o pequeno negócio brasileiro: clientes, vendas a prazo, pagamentos, caixa e estoque em um só app.</p>
+      <p>Controle de fiado, vendas a prazo e caixa para o pequeno negócio.</p>
     </div>
     <nav class="footer-col" aria-label="Produto">
       <h3>Produto</h3>
       <a href="#funcionalidades">Funcionalidades</a>
-      <a href="#documentos">Documentos</a>
       <a href="#planos">Planos</a>
       <a href="#duvidas">Dúvidas frequentes</a>
+      <a href="https://play.google.com/store/apps/details?id=com.fiapay.app" target="_blank" rel="noopener">Google Play</a>
     </nav>
     <nav class="footer-col" aria-label="Institucional">
       <h3>Institucional</h3>
       <a href="/privacy-policy">Política de Privacidade</a>
       <a href="/termos-de-uso">Termos de Uso</a>
       <a href="mailto:olitech298@gmail.com">olitech298@gmail.com</a>
-    </nav>
-    <nav class="footer-col" aria-label="Links oficiais">
-      <h3>Links oficiais</h3>
-      <a href="https://play.google.com/store/apps/details?id=com.fiapay.app" target="_blank" rel="noopener">FiaPay na Google Play</a>
-      <a href="https://www.fiapay.com.br/">www.fiapay.com.br</a>
     </nav>
   </div>
   <div class="wrap footer-bottom">
@@ -606,16 +398,13 @@
 
 <!-- AVISO DE LOGIN (a versão web ainda não está disponível: nenhum dado é pedido aqui) -->
 <dialog class="modal" id="login-modal" aria-labelledby="login-title" aria-describedby="login-desc">
-  <div class="modal-icon" aria-hidden="true"><svg class="i"><use href="#i-monitor"/></svg></div>
-  <h2 id="login-title">Estamos preparando uma nova experiência para você!</h2>
-  <div id="login-desc">
-    <p>O acesso ao FiaPay pela web está em desenvolvimento. Em breve, você poderá gerenciar seu negócio diretamente pelo computador.</p>
-    <p>Agradecemos pela sua compreensão!</p>
-  </div>
+  <svg class="i modal-icon" aria-hidden="true"><use href="#i-monitor"/></svg>
+  <h2 id="login-title">O FiaPay no computador está chegando</h2>
+  <p id="login-desc">O acesso pela web está em desenvolvimento. Por enquanto, use o aplicativo no celular.</p>
   <div class="modal-actions">
-    <button type="button" class="btn btn-gold" data-close>Entendi</button>
+    <a class="btn btn-primary" href="https://play.google.com/store/apps/details?id=com.fiapay.app" target="_blank" rel="noopener">Baixar na Google Play</a>
+    <button type="button" class="btn btn-quiet" data-close>Fechar</button>
   </div>
-  <p class="modal-hint">Enquanto isso, use o aplicativo: <a href="https://play.google.com/store/apps/details?id=com.fiapay.app" target="_blank" rel="noopener">baixar na Google Play</a>.</p>
 </dialog>
 
 </body>

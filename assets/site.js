@@ -77,7 +77,9 @@
       if (!inside) closeModal();
     });
     modal.addEventListener('close', function () {
-      if (lastFocus && typeof lastFocus.focus === 'function') lastFocus.focus();
+      // o botão Entrar do menu do celular some ao abrir o aviso: volta ao botão do menu
+      var target = lastFocus && lastFocus.offsetParent !== null ? lastFocus : menuBtn;
+      if (target && typeof target.focus === 'function') target.focus();
     });
   }
 
