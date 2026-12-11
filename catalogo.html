@@ -405,6 +405,53 @@
       margin-top: 2px;
     }
 
+    /* ── Disponibilidade: sob encomenda / indisponível ── */
+    .badge-sob-encomenda {
+      display: inline-block;
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: #ede9fe;
+      color: #6d28d9;
+      font-size: 11px;
+      font-weight: 700;
+      margin-top: 5px;
+    }
+    .badge-indisponivel {
+      display: inline-block;
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: #f3f4f6;
+      color: #6b7280;
+      font-size: 11px;
+      font-weight: 700;
+      margin-top: 5px;
+    }
+    .card-unavailable .card-img-wrap,
+    .card-unavailable .card-name,
+    .card-unavailable .card-price { opacity: 0.55; filter: grayscale(0.6); }
+    .encomenda-info {
+      background: #f5f3ff;
+      border: 1px solid #ddd6fe;
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 13px;
+      color: #4c1d95;
+      margin-bottom: 12px;
+      white-space: pre-line;
+    }
+    .encomenda-deposit {
+      background: #fff7ed;
+      border: 1px solid #fed7aa;
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 13px;
+      color: #9a3412;
+      font-weight: 600;
+      margin-bottom: 12px;
+    }
+    .encomenda-row { display: flex; gap: 10px; }
+    .encomenda-row .checkout-field { flex: 1; }
+
     /* ── Stock badges ── */
     .badge-esgotado {
       display: inline-block;
@@ -2085,22 +2132,119 @@
     document.getElementById('cartDrawer').classList.remove('open');
   }
 
-  // ── Encomenda de produto esgotado ────────────────────────
+  // Colunas de disponibilidade (supabase_product_availability.sql). Enquanto o
+  // banco não tiver essas colunas a busca falha e getWithFallback repete com
+  // menos colunas; a loja abre como antes (tudo pronta-entrega).
+  const AVAILABILITY_COLS = 'availability,lead_time_days,order_notes,deposit_percent';
+  async function getWithFallback(paths) {
+    let lastErr;
+    for (const path of paths) {
+      try { return await supabaseGet(path, { cached: true }); }
+      catch (e) { lastErr = e; }
+    }
+    throw lastErr;
+  }
+
+  // ── Encomenda: produto esgotado ou feito sob encomenda ───
+  //
+  // Esgotado (pronta-entrega sem estoque): fluxo antigo, só nome/telefone/obs.
+  // Sob encomenda (2026-12-10): quantidade, data de entrega a partir do prazo
+  // do produto, observações do lojista e sinal (% do total), gravados no pedido.
 
   let _encomendaProductName = '';
   let _encomendaProductPrice = null;
   let _encomendaBaseProductName = '';
+  let _encomendaProduct = null; // produto sob encomenda; null = esgotado
+
+  function productAvailability(p) { return (p && p.availability) || 'pronta_entrega'; }
+  function isMadeToOrder(p) { return productAvailability(p) === 'sob_encomenda'; }
+  function isUnavailableProduct(p) { return productAvailability(p) === 'indisponivel'; }
+
+  function leadTimeLabel(days) {
+    const n = Number(days) || 0;
+    if (n <= 0) return 'Sob encomenda';
+    return `Sob encomenda · prazo de ${n} ${n === 1 ? 'dia' : 'dias'}`;
+  }
+
+  function pad2(n) { return String(n).padStart(2, '0'); }
+  function isoDay(d) { return `${d.getFullYear()}-${pad2(d.getMonth() + 1)}-${pad2(d.getDate())}`; }
+  function brDay(iso) { const [y, m, d] = iso.split('-'); return `${d}/${m}/${y}`; }
+  function minDeliveryDay(p) {
+    const d = new Date();
+    d.setHours(0, 0, 0, 0);
+    d.setDate(d.getDate() + Math.max(0, Number(p && p.lead_time_days) || 0));
+    return d;
+  }
+
+  function encomendaQty() {
+    const n = parseInt(document.getElementById('encomendaQty').value, 10);
+    return Number.isFinite(n) && n > 0 ? Math.min(n, 999) : 1;
+  }
+  function encomendaTotal() {
+    if (_encomendaProductPrice == null) return null;
+    return Math.round(_encomendaProductPrice * encomendaQty() * 100) / 100;
+  }
+  // Sinal em centavos inteiros: nunca fração de centavo.
+  function encomendaDeposit() {
+    const pct = _encomendaProduct && Number(_encomendaProduct.deposit_percent);
+    const total = encomendaTotal();
+    if (!pct || total == null) return null;
+    return Math.round(total * pct) / 100;
+  }
+
+  function updateEncomendaDeposit() {
+    const el = document.getElementById('encomendaDeposit');
+    const dep = encomendaDeposit();
+    if (dep == null) { el.style.display = 'none'; return; }
+    el.textContent = `Sinal de ${_encomendaProduct.deposit_percent}% para confirmar: ${formatPrice(dep)} ` +
+      `(total ${formatPrice(encomendaTotal())}). O pagamento é combinado com o vendedor.`;
+    el.style.display = '';
+  }
+
+  function fillEncomendaSelect(id, wrapId, options) {
+    const wrap = document.getElementById(wrapId);
+    const sel = document.getElementById(id);
+    if (!options || options.length === 0) { wrap.style.display = 'none'; sel.innerHTML = ''; return; }
+    sel.innerHTML = '<option value="">Escolha</option>' +
+      options.map(o => `<option value="${escHtml(o)}">${escHtml(o)}</option>`).join('');
+    wrap.style.display = '';
+  }
 
   function openEncomenda(productName, productPrice, baseName) {
     _encomendaProductName = productName;
     _encomendaProductPrice = productPrice;
     _encomendaBaseProductName = baseName || productName;
+    const prod = allProducts.find(x => x.name === _encomendaBaseProductName);
+    _encomendaProduct = isMadeToOrder(prod) ? prod : null;
+    const mto = !!_encomendaProduct;
+
     const chip = document.getElementById('encomendaProductChip');
     chip.innerHTML = `
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14">
         <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/>
       </svg>
-      ${escHtml(productName)}${productPrice != null ? ' — ' + formatPrice(productPrice) : ''}`;
+      ${escHtml(productName)}${productPrice != null ? ' — ' + formatPrice(productPrice) + (mto ? ' cada' : '') : ''}`;
+
+    document.getElementById('encomendaSubtitle').textContent = mto
+      ? 'Feito sob encomenda: escolha a quantidade e quando quer receber.'
+      : 'Produto esgotado — avise o vendedor que você quer!';
+    document.getElementById('encomendaMtoFields').style.display = mto ? '' : 'none';
+    if (mto) {
+      const p = _encomendaProduct;
+      const info = [leadTimeLabel(p.lead_time_days)];
+      if (p.order_notes) info.push(p.order_notes);
+      document.getElementById('encomendaInfo').textContent = info.join('\n');
+      document.getElementById('encomendaQty').value = '1';
+      const min = isoDay(minDeliveryDay(p));
+      const dateEl = document.getElementById('encomendaDate');
+      dateEl.min = min;
+      dateEl.value = min;
+      const v = p.variants || {};
+      fillEncomendaSelect('encomendaSize', 'encomendaSizeWrap', v.sizes);
+      fillEncomendaSelect('encomendaColor', 'encomendaColorWrap', v.colors);
+      updateEncomendaDeposit();
+    }
+
     document.getElementById('encomendaName').value = '';
     document.getElementById('encomendaPhone').value = '';
     document.getElementById('encomendaNotes').value = '';
@@ -2127,40 +2271,71 @@
     const notes = document.getElementById('encomendaNotes').value.trim();
     const errEl = document.getElementById('encomendaError');
     const btn   = document.getElementById('encomendaSubmitBtn');
+    const fail = msg => { errEl.textContent = msg; errEl.style.display = 'block'; };
 
     errEl.style.display = 'none';
-    if (!name) { errEl.textContent = 'Informe seu nome.'; errEl.style.display = 'block'; return; }
-    if (!phone) { errEl.textContent = 'Informe seu telefone.'; errEl.style.display = 'block'; return; }
+    if (!name) return fail('Informe seu nome.');
+    if (!phone) return fail('Informe seu telefone.');
+
+    const mto = !!_encomendaProduct;
+    let qty = 1, day = null, itemName = _encomendaProductName, deposit = null;
+    if (mto) {
+      qty = encomendaQty();
+      day = document.getElementById('encomendaDate').value;
+      const min = isoDay(minDeliveryDay(_encomendaProduct));
+      if (!day) return fail('Escolha a data de entrega.');
+      if (day < min) return fail(`A data mais próxima possível é ${brDay(min)}.`);
+      const size = document.getElementById('encomendaSize').value;
+      const color = document.getElementById('encomendaColor').value;
+      if (document.getElementById('encomendaSizeWrap').style.display !== 'none' && !size) return fail('Escolha o tamanho.');
+      if (document.getElementById('encomendaColorWrap').style.display !== 'none' && !color) return fail('Escolha a cor.');
+      const variant = [size, color].filter(Boolean).join(' / ');
+      itemName = variant ? `${_encomendaProductName} (${variant})` : _encomendaProductName;
+      deposit = encomendaDeposit();
+    }
+    const description = mto ? `${qty}x ${itemName}` : itemName;
+    const amount = mto ? encomendaTotal() : _encomendaProductPrice;
 
     btn.disabled = true;
     btn.innerHTML = '<div class="spinner-sm"></div> Enviando...';
 
     try {
-      await supabasePost('pedidos', {
+      const body = {
         user_id:       storeUserId,
         customer_name: name,
         phone:         phone,
-        description:   _encomendaProductName,
-        amount:        _encomendaProductPrice,
+        description:   description,
+        amount:        amount,
         status:        'pendente',
         source:        'catalog',
         is_encomenda:  true,
         notes:         notes || null,
-      });
+      };
+      if (mto) {
+        // Meio-dia no horário do cliente: o dia não muda ao virar UTC no banco.
+        const [y, m, d] = day.split('-').map(Number);
+        body.delivery_date = new Date(y, m - 1, d, 12).toISOString();
+        if (deposit != null) body.deposit_amount = deposit;
+      }
+      await supabasePost('pedidos', body);
 
       const firstName = name.split(' ')[0];
 
       if (storeWhatsapp) {
         let waLines = `Olá! Gostaria de fazer uma encomenda 📦\n\n`;
-        waLines += `• ${_encomendaProductName}`;
-        if (_encomendaProductPrice != null) waLines += ` — ${formatPrice(_encomendaProductPrice)}`;
+        waLines += `• ${description}`;
+        if (amount != null) waLines += ` — ${formatPrice(amount)}`;
+        if (mto) {
+          waLines += `\nEntrega: ${brDay(day)}`;
+          if (deposit != null) waLines += `\nSinal (${_encomendaProduct.deposit_percent}%): ${formatPrice(deposit)}`;
+        }
         waLines += `\n\nNome: ${name}\nTelefone: ${phone}`;
         if (notes) waLines += `\nObservações: ${notes}`;
 
-        const encomendaPedidoEncoded = `${encodeURIComponent(_encomendaBaseProductName)}:1`;
+        const encomendaPedidoEncoded = `${encodeURIComponent(_encomendaBaseProductName)}:${qty}`;
         const encomendaPedidoUrl = window.location.origin + window.location.pathname + '?user=' + storeUserId + '&pedido=' + encomendaPedidoEncoded +
           '#cliente=' + encodeOrderCustomer({
-            k: 'encomenda', n: name, t: phone, o: notes || '', i: _encomendaProductName || '', d: new Date().toISOString(),
+            k: 'encomenda', n: name, t: phone, o: notes || '', i: description || '', d: new Date().toISOString(),
           });
         waLines += `\n\n🔗 Ver produto da encomenda:\n${encomendaPedidoUrl}`;
 
@@ -2177,11 +2352,11 @@
            </a>`;
 
         document.getElementById('encomendaSuccessMsg').textContent =
-          `Encomenda de "${_encomendaProductName}" registrada, ${firstName}! O WhatsApp foi aberto para confirmar com o vendedor.`;
+          `Encomenda de "${itemName}" registrada, ${firstName}! O WhatsApp foi aberto para confirmar com o vendedor.`;
       } else {
         document.getElementById('encomendaWaBtn').innerHTML = '';
         document.getElementById('encomendaSuccessMsg').textContent =
-          `Encomenda de "${_encomendaProductName}" registrada, ${firstName}! O vendedor entrará em contato.`;
+          `Encomenda de "${itemName}" registrada, ${firstName}! O vendedor entrará em contato.`;
       }
 
       btn.style.display = 'none';
@@ -2915,11 +3090,21 @@
       }
     }
 
-    const stockBadge = esgotado
+    let stockBadge = esgotado
       ? `<div><span class="badge-esgotado">Esgotado</span></div>`
       : p.stock_quantity === 1 && !hasVariants
         ? `<div><span class="badge-ultima">Última unidade</span></div>`
         : '';
+    // Disponibilidade (2026-12-10): sob encomenda ignora o estoque; indisponível
+    // some com o botão. Pronta-entrega segue exatamente como antes.
+    const madeToOrder = isMadeToOrder(p);
+    const unavailable = isUnavailableProduct(p);
+    if (madeToOrder || unavailable) {
+      esgotado = false;
+      stockBadge = unavailable
+        ? `<div><span class="badge-indisponivel">Indisponível no momento</span></div>`
+        : `<div><span class="badge-sob-encomenda">${escHtml(leadTimeLabel(p.lead_time_days))}</span></div>`;
+    }
     let stockCount = '';
 
     const simpleKey = `${p.name}||`;
@@ -2929,6 +3114,16 @@
 
     if (viewingOrder) {
       actionBtn = '';
+    } else if (unavailable) {
+      actionBtn = '';
+    } else if (madeToOrder) {
+      actionBtn = `
+        <button class="btn-encomendar" onclick="openEncomenda('${escAttr(p.name)}',${p.price != null ? p.price : 'null'})">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/>
+          </svg>
+          Encomendar
+        </button>`;
     } else if (esgotado) {
       actionBtn = `
         <button class="btn-encomendar" onclick="openEncomenda('${escAttr(p.name)}',${p.price != null ? p.price : 'null'})">
@@ -3024,7 +3219,7 @@
     }${qtyBadge}</div>`;
 
     return `
-      <div class="card">
+      <div class="card${unavailable ? ' card-unavailable' : ''}">
         ${img}
         <div class="card-body">
           <div class="card-name">${escHtml(p.name)}</div>
@@ -3195,12 +3390,9 @@
         const matchQuery = cols =>
           `products?user_id=eq.${userId}&name=ilike.${encodeURIComponent(produtoParam)}&select=${cols}&limit=1`;
         const matchCols = 'name,price,category,code,image_url,images,unit,stock_quantity';
-        let match;
-        try {
-          match = await supabaseGet(matchQuery(matchCols + ',description'), { cached: true });
-        } catch (_) {
-          match = await supabaseGet(matchQuery(matchCols), { cached: true });
-        }
+        const matchColsFull = matchCols + ',variants,description,' + AVAILABILITY_COLS;
+        let match = await getWithFallback(
+          [matchColsFull, matchCols + ',description', matchCols].map(matchQuery));
         match = withFileUrls(match);
         allProducts = match;
 
@@ -3220,12 +3412,8 @@
         const productsQuery = cols =>
           `products?user_id=eq.${userId}&catalog_visible=eq.true&select=${cols}&order=name.asc`;
         const baseCols = 'name,price,category,code,image_url,images,color_images,unit,stock_quantity,variants,variant_stock';
-        let products;
-        try {
-          products = await supabaseGet(productsQuery(baseCols + ',description'), { cached: true });
-        } catch (_) {
-          products = await supabaseGet(productsQuery(baseCols), { cached: true });
-        }
+        let products = await getWithFallback(
+          [baseCols + ',description,' + AVAILABILITY_COLS, baseCols + ',description', baseCols].map(productsQuery));
         products = withFileUrls(products);
         allProducts = products;
         document.getElementById('productCount').textContent =
@@ -3284,11 +3472,37 @@
 <div class="encomenda-overlay" id="encomendaOverlay" onclick="handleEncomendaOverlayClick(event)">
   <div class="encomenda-modal" onclick="event.stopPropagation()">
     <h2>Encomendar produto</h2>
-    <p class="checkout-subtitle">Produto esgotado — avise o vendedor que você quer!</p>
+    <p class="checkout-subtitle" id="encomendaSubtitle">Produto esgotado — avise o vendedor que você quer!</p>
 
     <div id="encomendaProductChip" class="encomenda-product-chip"></div>
 
     <div class="checkout-error" id="encomendaError"></div>
+
+    <!-- Só para produto sob encomenda -->
+    <div id="encomendaMtoFields" style="display:none">
+      <div class="encomenda-info" id="encomendaInfo"></div>
+      <div class="encomenda-row">
+        <div class="checkout-field" id="encomendaSizeWrap" style="display:none">
+          <label for="encomendaSize">Tamanho *</label>
+          <select id="encomendaSize"></select>
+        </div>
+        <div class="checkout-field" id="encomendaColorWrap" style="display:none">
+          <label for="encomendaColor">Cor *</label>
+          <select id="encomendaColor"></select>
+        </div>
+      </div>
+      <div class="encomenda-row">
+        <div class="checkout-field">
+          <label for="encomendaQty">Quantidade *</label>
+          <input type="number" id="encomendaQty" min="1" max="999" value="1" inputmode="numeric" oninput="updateEncomendaDeposit()" />
+        </div>
+        <div class="checkout-field">
+          <label for="encomendaDate">Receber em *</label>
+          <input type="date" id="encomendaDate" />
+        </div>
+      </div>
+      <div class="encomenda-deposit" id="encomendaDeposit" style="display:none"></div>
+    </div>
 
     <div class="checkout-field">
       <label for="encomendaName">Nome completo *</label>
