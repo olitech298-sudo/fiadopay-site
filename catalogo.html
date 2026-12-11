@@ -446,9 +446,11 @@
       padding: 10px 12px;
       font-size: 13px;
       color: #9a3412;
-      font-weight: 600;
       margin-bottom: 12px;
     }
+    .encomenda-deposit .dep-row { display: flex; justify-content: space-between; gap: 12px; padding: 2px 0; }
+    .encomenda-deposit .dep-main { font-weight: 700; font-size: 14px; color: #7c2d12; }
+    .encomenda-deposit .dep-note { margin-top: 6px; padding-top: 6px; border-top: 1px dashed #fed7aa; font-size: 12px; color: #9a3412; }
     .encomenda-row { display: flex; gap: 10px; }
     .encomenda-row .checkout-field { flex: 1; }
 
@@ -2196,8 +2198,13 @@
     const el = document.getElementById('encomendaDeposit');
     const dep = encomendaDeposit();
     if (dep == null) { el.style.display = 'none'; return; }
-    el.textContent = `Sinal de ${_encomendaProduct.deposit_percent}% para confirmar: ${formatPrice(dep)} ` +
-      `(total ${formatPrice(encomendaTotal())}). O pagamento é combinado com o vendedor.`;
+    const total = encomendaTotal();
+    const rest = Math.round((total - dep) * 100) / 100;
+    el.innerHTML = `
+      <div class="dep-row"><span>Total da encomenda</span><span>${formatPrice(total)}</span></div>
+      <div class="dep-row dep-main"><span>${_encomendaProduct.deposit_percent}% no pedido</span><span>${formatPrice(dep)}</span></div>
+      <div class="dep-row"><span>Restante na entrega</span><span>${formatPrice(rest)}</span></div>
+      <div class="dep-note">O pagamento é feito direto ao vendedor. Combine pelo WhatsApp.</div>`;
     el.style.display = '';
   }
 
@@ -2327,7 +2334,10 @@
         if (amount != null) waLines += ` — ${formatPrice(amount)}`;
         if (mto) {
           waLines += `\nEntrega: ${brDay(day)}`;
-          if (deposit != null) waLines += `\nSinal (${_encomendaProduct.deposit_percent}%): ${formatPrice(deposit)}`;
+          if (deposit != null) {
+            waLines += `\n${_encomendaProduct.deposit_percent}% no pedido: ${formatPrice(deposit)}`;
+            waLines += `\nRestante na entrega: ${formatPrice(Math.round((amount - deposit) * 100) / 100)}`;
+          }
         }
         waLines += `\n\nNome: ${name}\nTelefone: ${phone}`;
         if (notes) waLines += `\nObservações: ${notes}`;
