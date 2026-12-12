@@ -452,6 +452,14 @@
     .encomenda-deposit .dep-main { font-weight: 700; font-size: 14px; color: #7c2d12; }
     .encomenda-deposit .dep-note { margin-top: 6px; padding-top: 6px; border-top: 1px dashed #fed7aa; font-size: 12px; color: #9a3412; }
     .encomenda-row { display: flex; gap: 10px; }
+    .dm-choice { display: flex; gap: 8px; }
+    .dm-choice button {
+      flex: 1; padding: 11px 8px; border-radius: 10px; border: 1.5px solid #d9d6e8;
+      background: #fff; color: #3b3355; font-size: 14px; font-weight: 600; cursor: pointer;
+    }
+    .dm-choice button.selected { border-color: #5B3FB5; background: #f1ecff; color: #4a2fa0; }
+    .dm-hint { font-size: 12px; color: #6b6680; margin-top: 6px; }
+    .dm-hint:empty { display: none; }
     .encomenda-row .checkout-field { flex: 1; }
 
     /* ── Stock badges ── */
@@ -2203,7 +2211,7 @@
     el.innerHTML = `
       <div class="dep-row"><span>Total da encomenda</span><span>${formatPrice(total)}</span></div>
       <div class="dep-row dep-main"><span>${_encomendaProduct.deposit_percent}% no pedido</span><span>${formatPrice(dep)}</span></div>
-      <div class="dep-row"><span>Restante na entrega</span><span>${formatPrice(rest)}</span></div>
+      <div class="dep-row"><span>Restante na ${deliveryMethod.encomenda === 'retirada' ? 'retirada' : 'entrega'}</span><span>${formatPrice(rest)}</span></div>
       <div class="dep-note">O pagamento é feito direto ao vendedor. Combine pelo WhatsApp.</div>`;
     el.style.display = '';
   }
@@ -2249,6 +2257,8 @@
       const v = p.variants || {};
       fillEncomendaSelect('encomendaSize', 'encomendaSizeWrap', v.sizes);
       fillEncomendaSelect('encomendaColor', 'encomendaColorWrap', v.colors);
+      setDeliveryMethod('encomenda', null);
+      document.getElementById('encomendaAddress').value = '';
       updateEncomendaDeposit();
     }
 
@@ -2296,6 +2306,10 @@
       const color = document.getElementById('encomendaColor').value;
       if (document.getElementById('encomendaSizeWrap').style.display !== 'none' && !size) return fail('Escolha o tamanho.');
       if (document.getElementById('encomendaColorWrap').style.display !== 'none' && !color) return fail('Escolha a cor.');
+      if (!deliveryMethod.encomenda) return fail('Escolha se vai retirar na loja ou receber em casa.');
+      if (deliveryMethod.encomenda === 'entrega' && document.getElementById('encomendaAddress').value.trim().length < 8) {
+        return fail('Informe o endereço de entrega.');
+      }
       const variant = [size, color].filter(Boolean).join(' / ');
       itemName = variant ? `${_encomendaProductName} (${variant})` : _encomendaProductName;
       deposit = encomendaDeposit();
@@ -2323,6 +2337,10 @@
         const [y, m, d] = day.split('-').map(Number);
         body.delivery_date = new Date(y, m - 1, d, 12).toISOString();
         if (deposit != null) body.deposit_amount = deposit;
+        body.delivery_method = deliveryMethod.encomenda;
+        if (deliveryMethod.encomenda === 'entrega') {
+          body.delivery_address = document.getElementById('encomendaAddress').value.trim();
+        }
       }
       await supabasePost('pedidos', body);
 
@@ -2333,10 +2351,15 @@
         waLines += `• ${description}`;
         if (amount != null) waLines += ` — ${formatPrice(amount)}`;
         if (mto) {
-          waLines += `\nEntrega: ${brDay(day)}`;
+          if (deliveryMethod.encomenda === 'entrega') {
+            waLines += `\nEntrega em: ${brDay(day)}`;
+            waLines += `\nEndereço: ${document.getElementById('encomendaAddress').value.trim()}`;
+          } else {
+            waLines += `\nRetirada na loja em: ${brDay(day)}`;
+          }
           if (deposit != null) {
             waLines += `\n${_encomendaProduct.deposit_percent}% no pedido: ${formatPrice(deposit)}`;
-            waLines += `\nRestante na entrega: ${formatPrice(Math.round((amount - deposit) * 100) / 100)}`;
+            waLines += `\nRestante na ${deliveryMethod.encomenda === 'retirada' ? 'retirada' : 'entrega'}: ${formatPrice(Math.round((amount - deposit) * 100) / 100)}`;
           }
         }
         waLines += `\n\nNome: ${name}\nTelefone: ${phone}`;
@@ -2422,6 +2445,28 @@
 
   // ── Checkout ──────────────────────────────────────────────
 
+  // Retirar na loja ou receber em casa (2026-12-12). Guardado em
+  // pedidos.delivery_method; o endereço só vale (e é obrigatório) na entrega.
+  const deliveryMethod = { checkout: null, encomenda: null };
+  function setDeliveryMethod(prefix, value) {
+    deliveryMethod[prefix] = value;
+    document.querySelectorAll(`#${prefix}Dm button`).forEach(b =>
+      b.classList.toggle('selected', b.dataset.v === value));
+    document.getElementById(`${prefix}AddrWrap`).style.display = value === 'entrega' ? '' : 'none';
+    document.getElementById(`${prefix}DmHint`).textContent = value === 'retirada'
+      ? 'Combine o horário da retirada com a loja pelo WhatsApp.'
+      : value === 'entrega' ? 'Se houver taxa de entrega, a loja combina com você.' : '';
+    const dateLabel = document.getElementById('encomendaDateLabel');
+    if (prefix === 'encomenda' && dateLabel) {
+      dateLabel.textContent = value === 'retirada' ? 'Retirar em *'
+        : value === 'entrega' ? 'Receber em *' : 'Para quando? *';
+    }
+    if (prefix === 'encomenda' && _encomendaProduct) updateEncomendaDeposit();
+  }
+  function deliveryMethodLabel(value) {
+    return value === 'retirada' ? 'Retirar na loja' : value === 'entrega' ? 'Entrega no endereço' : '';
+  }
+
   function openCheckout() {
     closeCart();
     // Monta resumo do pedido
@@ -2458,6 +2503,7 @@
     document.getElementById('checkoutPhone').value = '';
     document.getElementById('checkoutPayment').value = '';
     document.getElementById('checkoutNotes').value = '';
+    setDeliveryMethod('checkout', null);
     document.getElementById('checkoutFormStep').style.display = '';
     document.getElementById('checkoutSuccessStep').style.display = 'none';
     const btn = document.getElementById('checkoutSubmitBtn');
@@ -2483,7 +2529,8 @@
   async function submitOrder() {
     const name    = document.getElementById('checkoutName').value.trim();
     const phone   = rawPhone(document.getElementById('checkoutPhone').value);
-    const address = buildDeliveryAddress();
+    const address = deliveryMethod.checkout === 'entrega' ? buildDeliveryAddress() : null;
+    const method  = deliveryMethod.checkout;
     const payment = document.getElementById('checkoutPayment').value;
     const notes   = document.getElementById('checkoutNotes').value.trim();
     const errEl   = document.getElementById('checkoutError');
@@ -2498,6 +2545,16 @@
     }
     if (!phone) {
       errEl.textContent = 'Por favor, informe seu telefone.';
+      errEl.style.display = 'block';
+      return;
+    }
+    if (!method) {
+      errEl.textContent = 'Escolha se vai retirar na loja ou receber em casa.';
+      errEl.style.display = 'block';
+      return;
+    }
+    if (method === 'entrega' && (!address || !document.getElementById('checkoutNumero').value.trim())) {
+      errEl.textContent = 'Para entrega, informe o CEP e o número do endereço.';
       errEl.style.display = 'block';
       return;
     }
@@ -2550,6 +2607,7 @@
         source:           'catalog',
         notes:            [payment ? `Pagamento: ${payment}` : null, notes || null].filter(Boolean).join(' | ') || null,
         delivery_address: address || null,
+        delivery_method:  method,
       });
 
       // Captura itens do carrinho antes de limpar (para montar o link do pedido)
@@ -2577,6 +2635,7 @@
         });
         waLines += `\n*Total: ${formatPrice(amount)}*`;
         waLines += `\n\nNome: ${name}\nTelefone: ${phone}\nPagamento: ${payment}`;
+        waLines += `\nRecebimento: ${deliveryMethodLabel(method)}`;
         if (address) {
           waLines += `\nEndereço: ${address}`;
           waLines += `\n📍 ${`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(address)}`}`;
@@ -3507,9 +3566,21 @@
           <input type="number" id="encomendaQty" min="1" max="999" value="1" inputmode="numeric" oninput="updateEncomendaDeposit()" />
         </div>
         <div class="checkout-field">
-          <label for="encomendaDate">Receber em *</label>
+          <label for="encomendaDate" id="encomendaDateLabel">Para quando? *</label>
           <input type="date" id="encomendaDate" />
         </div>
+      </div>
+      <div class="checkout-field">
+        <label>Como você quer receber? *</label>
+        <div class="dm-choice" id="encomendaDm">
+          <button type="button" data-v="retirada" onclick="setDeliveryMethod('encomenda', 'retirada')">Retirar na loja</button>
+          <button type="button" data-v="entrega" onclick="setDeliveryMethod('encomenda', 'entrega')">Receber em casa</button>
+        </div>
+        <div class="dm-hint" id="encomendaDmHint"></div>
+      </div>
+      <div class="checkout-field" id="encomendaAddrWrap" style="display:none">
+        <label for="encomendaAddress">Endereço de entrega *</label>
+        <textarea id="encomendaAddress" maxlength="300" placeholder="Rua, número, bairro e cidade" style="height:64px"></textarea>
       </div>
       <div class="encomenda-deposit" id="encomendaDeposit" style="display:none"></div>
     </div>
@@ -3571,7 +3642,16 @@
         <input type="tel" id="checkoutPhone" maxlength="30" placeholder="(11) 99999-9999" autocomplete="tel" oninput="maskPhone(this)" />
       </div>
       <div class="checkout-field">
-        <label>Endereço de entrega (opcional)</label>
+        <label>Como você quer receber? *</label>
+        <div class="dm-choice" id="checkoutDm">
+          <button type="button" data-v="retirada" onclick="setDeliveryMethod('checkout', 'retirada')">Retirar na loja</button>
+          <button type="button" data-v="entrega" onclick="setDeliveryMethod('checkout', 'entrega')">Receber em casa</button>
+        </div>
+        <div class="dm-hint" id="checkoutDmHint"></div>
+      </div>
+      <div id="checkoutAddrWrap" style="display:none">
+      <div class="checkout-field">
+        <label>Endereço de entrega *</label>
         <div class="cep-row">
           <div class="cep-input-wrap">
             <input type="tel" id="checkoutCep" placeholder="CEP (00000-000)" maxlength="9" oninput="maskCep(this)" />
@@ -3611,6 +3691,7 @@
             Abrir no Google Maps
           </a>
         </div>
+      </div>
       </div>
       <div class="checkout-field">
         <label for="checkoutPayment">Forma de pagamento *</label>
