@@ -158,6 +158,7 @@ a { color: var(--primary-2); }
 .plan .ticks { margin-bottom: 24px; }
 .plan-note { font-size: .88rem; color: var(--muted); margin-top: auto; padding-bottom: 16px; }
 .plan .btn { align-self: flex-start; }
+.plan .ticks + .btn { margin-top: auto; }
 .plan-premium { border-color: var(--primary); box-shadow: 0 0 0 1px var(--primary); }
 .plan-premium h3 { color: var(--primary-2); }
 .plans-foot { font-size: .88rem; color: var(--muted); margin-top: 24px; max-width: 900px; }
