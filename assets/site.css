@@ -59,18 +59,10 @@ a { color: var(--primary-2); }
 .btn-outline { background: #fff; color: var(--primary); border-color: #CFC9DB; }
 .btn-outline:hover { border-color: var(--primary); }
 
-.btn-play {
-  display: inline-flex; align-items: center; gap: 10px;
-  min-height: 52px; padding: 0 20px 0 16px; border-radius: 12px;
-  background: var(--ink); color: #fff; text-decoration: none;
-  transition: background-color .15s, transform .15s var(--ease);
-}
-.btn-play:hover { background: #000; }
-.btn-play .i { width: 24px; height: 24px; }
-.btn-play span { display: flex; flex-direction: column; font-weight: 600; font-size: 1.05rem; line-height: 1.1; }
-.btn-play small { font-size: .68rem; font-weight: 500; opacity: .75; letter-spacing: .02em; }
-.btn-play-light { background: #fff; color: var(--ink); }
-.btn-play-light:hover { background: #F1EEF7; }
+/* Selo oficial do Google Play: usar sem alterar o desenho. A margem negativa
+   compensa o respiro transparente que já vem dentro da imagem. */
+.play-badge { display: inline-block; margin: -8px 0; border-radius: 10px; }
+.play-badge img { height: 68px; width: auto; }
 
 .link-arrow { display: inline-flex; align-items: center; gap: 6px; font-weight: 600; color: var(--primary-2); text-decoration: none; padding: 12px 4px; }
 .link-arrow .i { width: 18px; height: 18px; transition: transform .2s var(--ease); }
